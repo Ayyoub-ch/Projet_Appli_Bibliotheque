@@ -58,7 +58,6 @@
 
     $lesLivres = $_SESSION['lesLivres'] ?? []; 
 
-if(isset($_POST['voirLivres']) || isset($_POST['trier']) ||isset($_POST['recherche'])){
     if (!empty($lesLivres)) {
         echo "<div class='cards-container'>";
         foreach ($lesLivres as $livre) {
@@ -74,6 +73,7 @@ if(isset($_POST['voirLivres']) || isset($_POST['trier']) ||isset($_POST['recherc
             echo '<form method="POST" action="" target="_blank">';
             echo '<input type="hidden" name="ISBNLivre" value="' . htmlspecialchars($livre['ISBN']) . '">';
             echo '<input class="button-24" type="submit" name="genererPDF" value="Générer le PDF">';
+            echo '<input class="button-24" type="submit" name="emprunterlivre" value="Emprunter le livre">';
             echo '</form>';
 
 
@@ -82,7 +82,7 @@ if(isset($_POST['voirLivres']) || isset($_POST['trier']) ||isset($_POST['recherc
         }
         echo "</div>"; 
     } 
-}
+
 
 
     
@@ -93,8 +93,6 @@ if(isset($_POST['voirLivres']) || isset($_POST['trier']) ||isset($_POST['recherc
 
     </div>
     <div class="col-droite">
-            <form method="POST" action="">
-                <input class="button-24" type="submit" name="voirLivres" value="Voir tous les livres">
-            </form>
+    
         </div>
 </div>
