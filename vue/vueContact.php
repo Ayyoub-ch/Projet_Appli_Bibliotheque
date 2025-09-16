@@ -1,26 +1,34 @@
-<div class="corps">
-        <p class="texte_formulaire"> Formulaire de contact </p>
-        <form method="post" action="conatctV1.html" class="formulaire">
-            <label for="name">Nom</label>
-            </br> </br>
-            <input type="text" id="nom" class="champ_rempli" placeholder="Votre nom">
-        </br> </br>
-            <label for="prenom">Prénom</label>
-            </br> </br>
-            <input for="prenom" id="prenom" class="champ_rempli" placeholder="Votre Prénom">
-            </br> </br>
-            <label for="Adresse mail">Adresse mail</label>
-            </br> </br>
-            <input type="email" id="mail" class="champ_rempli" placeholder="Votre adresse mail">
-            <br /><br />
-            <label for="Adresse mail">Adresse postale </label>
-            </br> </br>
-            <input type="text" id="adresse postale" class="champ_rempli" placeholder="Votre adresse postale">
-            </br> </br>
-            <label for="N°Telephone">N°Telephone</label>
-            </br> </br>
-            <input type="number" id="N°Telephone" class="champ_rempli" placeholder="Votre numéro de Telephone">
-            <br /><br />
-            <input type="submit" value="Valider" class="bouton_valider">
-        </form>
+<div class="contact-page-wrapper">
+        <h1 class="contact-title">Contact</h1>
+
+        <!-- Affichage d'un message d'erreur -->
+        <?php if (!empty($contactError)): ?>
+            <p class="contact-message-error"><?= htmlspecialchars($contactError) ?></p>
+        <?php endif; ?>
+
+        <!-- Affichage d'un message de succès si l'envoi a réussi -->
+        <?php if ($contactSuccess): ?>
+            <p class="contact-message-success">Votre message a bien été envoyé.</p>
+        <?php else: ?>
+            <!-- Formulaire de contact -->
+            <form method="POST" action="index.php?action=contact" class="contact-form">
+                <div class="contact-form-group">
+                    <label for="nom" class="contact-form-label">Nom :</label>
+                    <input type="text" id="nom" name="nom" class="contact-form-input" required>
+                </div>
+
+                <div class="contact-form-group">
+                    <label for="email" class="contact-form-label">Email :</label>
+                    <input type="email" id="email" name="email" class="contact-form-input" required>
+                </div>
+
+                <div class="contact-form-group">
+                    <label for="message" class="contact-form-label">Message :</label>
+                    <textarea id="message" name="message" class="contact-form-textarea" required></textarea>
+                </div>
+
+                <button type="submit" class="contact-form-button">Envoyer</button>
+            </form>
+        <?php endif; ?>
+    </div>
     </div>

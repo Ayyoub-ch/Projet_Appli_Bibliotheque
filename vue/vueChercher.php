@@ -1,98 +1,84 @@
-<div id="pageRecherche">
-    <div class="col-gauche">
-        <form name="recherche" method="POST" action="">
-            <label for="leGenreChoisi">Choisir un genre</label>
-            <select name="leGenreChoisi" id="leGenreChoisi">
-            <option value="">-- Sélectionnez un genre --</option>
-            <?php
-            foreach ($lesGenres as $unGenre) {
-                $selected = (isset($_POST['leGenreChoisi']) && $_POST['leGenreChoisi'] == $unGenre['id']) ? 'selected' : ''; // pour que le genre selectionné soit celui affiché après validation du form
-                echo '<option value="' . htmlspecialchars($unGenre['id']) . '" ' . $selected . '>' . htmlspecialchars($unGenre['libelle']) . '</option>';
-            }
-            ?>
-        </select>
 
-        <br>
+    <link rel="stylesheet" href="css/chercher.css">
 
-            <label for="leTitreChoisi">Chercher un titre</label>
-            <input type="text" name="leTitreChoisi" value="<?php echo htmlspecialchars($_POST['leTitreChoisi'] ?? ''); ?>" >
-            <br>
-            <label for="lAuteurChoisi">Chercher un auteur</label>
-            <input type="text" name="lAuteurChoisi" value="<?php echo htmlspecialchars($_POST['lAuteurChoisi'] ?? ''); ?>" >
-            <br>
+    <div class="container">
+        <h1>Recherche de livres</h1>
 
-            <label for="lAnneeChoisie">Chercher une année</label>
-            <input type="text" name="lAnneeChoisie" value="<?php echo htmlspecialchars($_POST['lAnneeChoisie'] ?? ''); ?>" >
-            <br>
+        <form method="GET" action="index.php" class="search-form">
+            <input type="hidden" name="action" value="chercher">
 
-            <label for="laCoteChoisie">Chercher une cote</label>
-            <input type="text" name="laCoteChoisie" value="<?php echo htmlspecialchars($_POST['laCoteChoisie'] ?? ''); ?>" >
-            <br>
+            <div class="form-group">
+                <label for="titre">Titre :</label>
+                <input type="text" id="titre" name="titre" value="<?= htmlspecialchars($titre ?? '') ?>" placeholder="Entrez un titre...">
+            </div>
 
-            <label for="lIsbnChoisi">Chercher un ISBN</label>
-            <input type="text" name="lIsbnChoisi" value="<?php echo htmlspecialchars($_POST['lIsbnChoisi'] ?? ''); ?>" >
+            <div class="form-group">
+                <label for="auteur">Auteur :</label>
+                <input type="text" id="auteur" name="auteur" value="<?= htmlspecialchars($auteur ?? '') ?>" placeholder="Entrez un auteur...">
+            </div>
 
-            <br>
-            <br>
+            <div class="form-group">
+                <label for="genre">Genre :</label>
+                <select id="genre" name="genre" class="form-control">
+                    <option value="">Tous les genres</option>
+                    <?php foreach ($genresDisponibles as $genre) : ?>
+                        <option value="<?= $genre['id_cotation'] ?>" <?= ($genreSelectionne == $genre['id_cotation']) ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($genre['nom']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
 
+            <div class="form-group">
+                <label for="date_sortie">📅 Année de sortie :</label>
+                <input type="number" id="date_sortie" name="date_sortie" class="form-control" placeholder="Ex : 2021" value="<?= htmlspecialchars($dateSortie ?? '') ?>" min="1000" max="9999">
+                <small class="form-text">Saisissez une année (format AAAA)</small>
+            </div>
 
-            <input type="submit" class="button-8" value="Recherche" name="recherche" >
-            </form>
+            <div class="form-group">
+                <label for="cotation">Cotation :</label>
+                <select id="cotation" name="cotation" class="form-control">
+                    <option value="">Toutes les cotations</option>
+                    <?php foreach ($cotationsDisponibles as $cot) : ?>
+                        <option value="<?= htmlspecialchars($cot['cotation']) ?>" <?= ($cotationSelectionnee == $cot['cotation']) ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($cot['cotation']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
 
-            
+            <div class="form-group">
+                <label for="id">Référence (ID) :</label>
+                <input type="number" id="id" name="id" value="<?= htmlspecialchars($id ?? '') ?>" placeholder="Ex : 15">
+
+            </div>
+            <button type="submit" class="btn btn-primary">Rechercher</button>
+        </form>
+
+        <?php if (isset($livres)) : ?>
+            <section class="results">
+                <h2>Résultats (<?= count($livres) ?>)</h2>
+
+                <?php if (empty($livres)) : ?>
+                    <p class="no-results">Aucun livre trouvé.</p>
+                <?php else : ?>
+                    <div class="book-list">
+                        <?php foreach ($livres as $livre) : ?>
+                            <article class="book-card">
+                                <a href="index.php?action=detail-livre&id=<?= $livre['id'] ?>" class="book-link">
+                                    <h3><?= htmlspecialchars($livre['titre']) ?></h3>
+                                    <div class="book-meta">
+                                        <span class="genre"><?= htmlspecialchars($livre['nom_genre']) ?></span>
+                                        <?php if (!empty($livre['auteur'])) : ?>
+                                            <span class="author"><?= htmlspecialchars($livre['auteur']) ?></span>
+                                        <?php endif; ?>
+                                    </div>
+                                </a>
+                            </article>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+            </section>
+        <?php endif; ?>
     </div>
-    <div class='col-milieu'>
-    <form method="POST" action="">
-    <label for="tri">Trier par:</label>
-    <select name="tri" id="tri">
-        <option value="">-- Critères --</option>
-        <option value="titre" <?php echo (isset($_POST['tri']) && $_POST['tri'] == 'titre') ? 'selected' : ''; ?>>Titre</option>
-        <option value="auteur" <?php echo (isset($_POST['tri']) && $_POST['tri'] == 'auteur') ? 'selected' : ''; ?>>Auteur</option>
-        <option value="ISBN" <?php echo (isset($_POST['tri']) && $_POST['tri'] == 'ISBN') ? 'selected' : ''; ?>>ISBN</option>
-    </select>
-    <button type="submit" name="trier" class="button-8">Trier</button>
-</form>
 
-
-    <?php
-
-    $lesLivres = $_SESSION['lesLivres'] ?? []; 
-
-    if (!empty($lesLivres)) {
-        echo "<div class='cards-container'>";
-        foreach ($lesLivres as $livre) {
-            echo "<div class='card'>"; 
-            echo "<img src='" . htmlspecialchars($livre['couverture']) . "' alt='Couverture du livre' class='card-image'>"; 
-            echo "<div class='card-content'>"; 
-            echo "<h3>" . htmlspecialchars($livre['titre']) . "</h3>"; 
-            echo "<p><strong>Auteur :</strong> " . htmlspecialchars($livre['auteur']) . "</p>"; 
-            echo "<p><strong>Date de sortie :</strong> " . htmlspecialchars($livre['dateSortie']) . "</p>"; 
-            echo "<p><strong>Cote :</strong> " . htmlspecialchars($livre['cote']) . "</p>"; 
-            echo "<p><strong>ISBN :</strong> " . htmlspecialchars($livre['ISBN']) . "</p>"; 
-            echo "<p><strong>Résumé :</strong> " . htmlspecialchars($livre['resume_court']) . "...</p>"; 
-            echo '<form method="POST" action="" target="_blank">';
-            echo '<input type="hidden" name="ISBNLivre" value="' . htmlspecialchars($livre['ISBN']) . '">';
-            echo '<input class="button-24" type="submit" name="genererPDF" value="Générer le PDF">';
-            echo '<input class="button-24" type="submit" name="emprunterlivre" value="Emprunter le livre">';
-            echo '</form>';
-
-
-            echo "</div>"; 
-            echo "</div>"; 
-        }
-        echo "</div>"; 
-    } 
-
-
-
-    
-?>
-
-    
-    
-
-    </div>
-    <div class="col-droite">
-    
-        </div>
-</div>
