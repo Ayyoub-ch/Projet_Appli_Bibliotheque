@@ -9,11 +9,12 @@ function controleurPrincipal($action)
     $lesActions['accès'] = 'acces.php';
     $lesActions['contact'] = 'contact.php';
     $lesActions['login'] = 'login.php';
+    $lesActions['newuser'] = 'newuser.php'; // Added registration action
     $lesActions['membre'] = 'espaceMembre.php';
     $lesActions['detail-livre'] = 'detailLivre.php';
     $lesActions['modifierLivre'] = 'modifierLivre.php';
     $lesActions['scanner'] = 'scannerLivre.php';
-
+    $lesActions['modifierUser'] = 'ModifierUser.php'; // Added new action for user modification
 
     if (array_key_exists($action, $lesActions)) {
         return $lesActions[$action];

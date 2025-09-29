@@ -4,7 +4,7 @@
 
     <div class="message-container">
       <?php if (!empty($message)): ?>
-          <p class="message"><?= htmlspecialchars($message) ?></p>
+          <p class="message <?= isset($messageType) ? $messageType : (strpos($message, '✅') !== false ? 'success' : 'error') ?>"><?= htmlspecialchars($message) ?></p>
 
           <?php if (!empty($_SESSION['connected']) && $_SESSION['connected'] === true): ?>
               <div class="redirection-container">
@@ -20,9 +20,13 @@
     </div>
 
     <form method="POST" action="">
-        <input type="text" name="username" placeholder="Nom d'utilisateur" required>
+        <input type="text" name="username" placeholder="Nom d'utilisateur" required value="<?= isset($_POST['username']) ? htmlspecialchars($_POST['username']) : '' ?>">
         <input type="password" name="password" placeholder="Mot de passe" required>
         <button type="submit">Se connecter</button>
     </form>
+
+    <div class="register-link">
+        <p>Pas encore de compte ? <a href="../index.php?action=newuser">Créer un compte</a></p>
+    </div>
   </div>
 </div>

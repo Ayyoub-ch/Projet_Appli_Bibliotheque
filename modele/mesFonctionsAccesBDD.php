@@ -1,13 +1,12 @@
-
 <?php
 
 // Ajout de la fonction connecte
 function connect()
 {
-    $host = 'localhost';
-    $db = 'dblogin4363';
-    $user = 'login4363';
-    $pass = 'QUeCzgNqXLFCOfK';
+    $host = '192.168.1.156';
+    $db = 'hopitalv2';
+    $user = 'Rayan';
+    $pass = 'Rayan789';
     $charset = 'utf8mb4';
 
     $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
@@ -205,6 +204,55 @@ function mettreAJourLivre($pdo, $id, $titre, $auteur, $date_sortie, $resume) {
     $updateStmt->execute([$titre, $auteur, $date_sortie, $resume, $id]);
 }
 
+function getUserById(PDO $pdo, int $userId): array|bool {
+    $stmt = $pdo->prepare('SELECT id, username FROM utilisateurs WHERE id = ?');
+    $stmt->execute([$userId]);
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+}
 
+function getUserByUsername(PDO $pdo, string $username): array|bool {
+    $stmt = $pdo->prepare('SELECT id, username FROM utilisateurs WHERE username = ?');
+    $stmt->execute([$username]);
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+}
+
+/**
+ * Update username for a user
+ */
+function updateUsername(PDO $pdo, int $userId, string $newUsername): bool {
+    // Check if username already exists
+    if (existe($pdo, $newUsername)) {
+        return false; // Username already taken
+    }
+    
+    $stmt = $pdo->prepare('UPDATE utilisateurs SET username = ? WHERE id = ?');
+    return $stmt->execute([$newUsername, $userId]);
+}
+
+function updatePassword(PDO $pdo, int $userId, string $newPassword): bool {
+    // Hash the password using bcrypt
+    $hashedPassword = password_hash($newPassword, PASSWORD_BCRYPT);
+    
+    $stmt = $pdo->prepare('UPDATE utilisateurs SET password = ? WHERE id = ?');
+    return $stmt->execute([$hashedPassword, $userId]);
+}
+
+function getAllUsers(PDO $pdo): array {
+    $stmt = $pdo->query('SELECT id, username FROM utilisateurs ORDER BY id');
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function createUser(PDO $pdo, string $username, string $password): bool {
+    // Check if username already exists
+    if (existe($pdo, $username)) {
+        return false; // Username already taken
+    }
+    
+    // Hash the password using bcrypt
+    $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
+    
+    $stmt = $pdo->prepare('INSERT INTO utilisateurs (username, password) VALUES (?, ?)');
+    return $stmt->execute([$username, $hashedPassword]);
+}
 
 ?>

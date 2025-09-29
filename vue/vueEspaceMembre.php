@@ -10,6 +10,15 @@
     <h1>Interface Administration</h1>
     <p>Bienvenue, <?= htmlspecialchars($_SESSION['username']) ?> !</p>
 
+    <!-- Admin Actions Menu -->
+    <div class="admin-actions" style="display: flex; justify-content: center; margin-bottom: 20px;">
+        <a href="index.php?action=modifierUser" 
+           style="background-color: var(--button-bg); color: var(--surface); padding: 10px 15px;
+           border-radius: 5px; text-decoration: none; font-weight: bold; margin: 0 10px;">
+            Gérer les utilisateurs
+        </a>
+    </div>
+
     <h2>Ajouter un livre</h2>
     <form method="POST" action="index.php?action=membre">
         <input type="text" name="titre" placeholder="Titre" required>
