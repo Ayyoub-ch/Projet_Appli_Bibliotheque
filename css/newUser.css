@@ -140,6 +140,70 @@ body {
   100% { transform: rotate(360deg); }
 }
 
+/* Terms and conditions styling */
+.terms-container {
+  margin: 15px 0;
+  text-align: left;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.checkbox-container input[type="checkbox"] {
+  margin-right: 10px;
+  transform: scale(1.2);
+}
+
+.checkbox-container a {
+  color: #7f5234;
+  text-decoration: underline;
+  margin-left: 4px;
+}
+
+.checkbox-container a:hover {
+  color: #99643d;
+}
+
+/* Password validation help - Static version */
+.password-container {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.password-help {
+  background-color: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 10px;
+  margin-top: 5px;
+  text-align: left;
+  font-size: 12px;
+}
+
+.password-help small {
+  color: #666;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.password-requirements {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.password-requirements li {
+  padding: 2px 0;
+  color: #666;
+}
+
 /* Responsive design */
 @media (max-width: 480px) {
   .register-container {
@@ -154,5 +218,19 @@ body {
   .register-container button {
     font-size: 14px;
     padding: 10px 16px;
+  }
+
+  .modal-content {
+    width: 95%;
+    margin: 10% auto;
+    padding: 20px;
+  }
+
+  .checkbox-container {
+    font-size: 13px;
+  }
+
+  .password-help {
+    font-size: 11px;
   }
 }

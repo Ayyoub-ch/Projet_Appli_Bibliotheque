@@ -28,6 +28,22 @@
         <button type="submit" name="ajouter" title="Ajouter le livre">Ajouter</button>
     </form>
 
+    <h2>Rechercher un livre</h2>
+    <form method="POST" action="index.php?action=membre">
+        <input type="text" name="titre" placeholder="Titre" >
+        <input type="text" name="auteur" placeholder="Auteur">
+
+        <select name="statut" id="statut" required>
+            <option value="">-- Etat du Livre --</option>
+            <option value="rendu">Rendus</option>
+            <option value="non_rendu">Non rendus</option>
+        </select>
+
+        <button type="submit" name="rechercher" title="Rechercher le livre">
+            Rechercher
+        </button>
+    </form>
+
     <h2>Liste des livres</h2>
     <div class="table-responsive">
         <table>

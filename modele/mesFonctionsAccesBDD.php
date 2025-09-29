@@ -3,10 +3,10 @@
 // Ajout de la fonction connecte
 function connect()
 {
-    $host = '192.168.1.156';
-    $db = 'hopitalv2';
-    $user = 'Rayan';
-    $pass = 'Rayan789';
+    $host = 'localhost';
+    $db = 'dblogin4206';
+    $user = 'login4206';
+    $pass = 'IFdNvmUtdcfWsDE';
     $charset = 'utf8mb4';
 
     $dsn = "mysql:host=$host;dbname=$db;charset=$charset";

@@ -7,36 +7,74 @@ require_once __DIR__ . '/../modele/mesFonctionsAccesBDD.php';
 $message = '';
 $messageType = '';
 
+function validatePassword($password) {
+    $errors = [];
+    
+    // Au moins 12 caractères (recommandation CNIL)
+    if (strlen($password) < 12) {
+        $errors[] = "au moins 12 caractères";
+    }
+    
+    // Au moins une minuscule
+    if (!preg_match('/[a-z]/', $password)) {
+        $errors[] = "au moins une lettre minuscule";
+    }
+    
+    // Au moins une majuscule
+    if (!preg_match('/[A-Z]/', $password)) {
+        $errors[] = "au moins une lettre majuscule";
+    }
+    
+    // Au moins un chiffre
+    if (!preg_match('/[0-9]/', $password)) {
+        $errors[] = "au moins un chiffre";
+    }
+    
+    // Au moins un caractère spécial
+    if (!preg_match('/[^a-zA-Z0-9]/', $password)) {
+        $errors[] = "au moins un caractère spécial (!@#$%^&*()_+-=[]{}|;:,.<>?)";
+    }
+    
+    return $errors;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username']);
     $password = $_POST['password'];
     $confirmPassword = $_POST['confirm_password'];
+    $acceptTerms = isset($_POST['accept_terms']);
 
     // Validation
     if (empty($username) || empty($password) || empty($confirmPassword)) {
         $message = '❌ Tous les champs sont obligatoires.';
         $messageType = 'error';
+    } elseif (!$acceptTerms) {
+        $message = '❌ Vous devez accepter les conditions d\'utilisation.';
+        $messageType = 'error';
     } elseif (strlen($username) < 3) {
         $message = '❌ Le nom d\'utilisateur doit contenir au moins 3 caractères.';
         $messageType = 'error';
-    } elseif (strlen($password) < 6) {
-        $message = '❌ Le mot de passe doit contenir au moins 6 caractères.';
-        $messageType = 'error';
-    } elseif ($password !== $confirmPassword) {
-        $message = '❌ Les mots de passe ne correspondent pas.';
-        $messageType = 'error';
     } else {
-        $pdo = connect();
-        
-        if (createUser($pdo, $username, $password)) {
-            $message = '✅ Compte créé avec succès ! Vous pouvez maintenant vous connecter.';
-            $messageType = 'success';
-        } else {
-            $message = '❌ Ce nom d\'utilisateur est déjà pris.';
+        $passwordErrors = validatePassword($password);
+        if (!empty($passwordErrors)) {
+            $message = '❌ Le mot de passe doit contenir : ' . implode(', ', $passwordErrors) . '.';
             $messageType = 'error';
+        } elseif ($password !== $confirmPassword) {
+            $message = '❌ Les mots de passe ne correspondent pas.';
+            $messageType = 'error';
+        } else {
+            $pdo = connect();
+            
+            if (createUser($pdo, $username, $password)) {
+                $message = '✅ Compte créé avec succès ! Vous pouvez maintenant vous connecter.';
+                $messageType = 'success';
+            } else {
+                $message = '❌ Ce nom d\'utilisateur est déjà pris.';
+                $messageType = 'error';
+            }
+            
+            disconnect($pdo);
         }
-        
-        disconnect($pdo);
     }
 }
 

@@ -11,6 +11,7 @@ function controleurPrincipal($action)
     $lesActions['login'] = 'login.php';
     $lesActions['newuser'] = 'newuser.php'; // Added registration action
     $lesActions['membre'] = 'espaceMembre.php';
+    $lesActions['patient'] = 'espacePatient.php';
     $lesActions['detail-livre'] = 'detailLivre.php';
     $lesActions['modifierLivre'] = 'modifierLivre.php';
     $lesActions['scanner'] = 'scannerLivre.php';

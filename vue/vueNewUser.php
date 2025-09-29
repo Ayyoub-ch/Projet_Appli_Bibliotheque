@@ -21,9 +21,32 @@
     </div>
 
     <form method="POST" action="">
-        <input type="text" name="username" placeholder="Nom d'utilisateur (min. 3 caractères)" required value="<?= isset($_POST['username']) ? htmlspecialchars($_POST['username']) : '' ?>">
-        <input type="password" name="password" placeholder="Mot de passe (min. 6 caractères)" required>
+        <input type="text" name="username" placeholder="Nom d'utilisateur" required value="<?= isset($_POST['username']) ? htmlspecialchars($_POST['username']) : '' ?>">
+        
+        <div class="password-container">
+            <input type="password" name="password" id="password" placeholder="Mot de passe" required>
+            <div class="password-help">
+                <small>Le mot de passe doit contenir :</small>
+                <ul class="password-requirements">
+                    <li id="length"> Au moins 12 caractères</li>
+                    <li id="lowercase"> Une lettre minuscule</li>
+                    <li id="uppercase"> Une lettre majuscule</li>
+                    <li id="number"> Un chiffre</li>
+                    <li id="special"> Un caractère spécial</li>
+                </ul>
+            </div>
+        </div>
+        
         <input type="password" name="confirm_password" placeholder="Confirmer le mot de passe" required>
+        
+        <div class="terms-container">
+            <label class="checkbox-container">
+                <input type="checkbox" name="accept_terms" required <?= isset($_POST['accept_terms']) ? 'checked' : '' ?>>
+                <span class="checkmark"></span>
+                J'accepte les conditions d'utilisation
+            </label>
+        </div>
+        
         <button type="submit">Créer le compte</button>
     </form>
 
