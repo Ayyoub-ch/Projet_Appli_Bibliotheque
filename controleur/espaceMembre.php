@@ -42,6 +42,29 @@ if (isset($_POST['supprimer'])) {
 $stmt = $conn->query('SELECT * FROM livres ORDER BY id DESC');
 $livres = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+if (isset($_GET['search_emprunt']) && !empty($_GET['search_emprunt'])) {
+    $idLivre = intval($_GET['search_emprunt']);
+    // Appel de la fonction du modèle pour récupérer les emprunts en cours
+    // Assurez-vous que cette fonction est définie dans mesFonctionsAccesBDD.php
+    $emprunts_en_cours = getEmpruntsEnCoursByLivreId($conn, $idLivre);
+}
+// Récupérer tous les livres pour l'affichage de la gestion des stocks (partie supérieure de la vue)
+$stmt = $conn->query('SELECT * FROM livres ORDER BY id DESC');
+$livres = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+if (isset($_POST['id_emprunt']) && !empty($_POST['id_emprunt'])) {
+    $idEmprunt = intval($_POST['id_emprunt']);
+    // Appel de la fonction du modèle pour marquer l'emprunt comme rendu
+    // Assurez-vous que cette fonction est définie dans mesFonctionsAccesBDD.php
+    if (marquerEmpruntCommeRendu($conn, $idEmprunt)) {
+        header('Location: ../index.php?action=adminRetourLivre&success=1');
+    } else {
+        header('Location: ../index.php?action=adminRetourLivre&error=1');
+    }
+} else {
+    header('Location: ../index.php?action=adminRetourLivre&error=1'); // ID emprunt manquant
+}
+
 disconnect($conn);
 
 require __DIR__ . '/../vue/vueEspaceMembre.php';

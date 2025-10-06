@@ -260,4 +260,23 @@ function retourLivre($pdo){
     return $stmt->execute
 }
 */
+function getEmpruntsEnCoursByLivreId(PDO $pdo, $idLivre) {
+    $sql = "SELECT e.id_emprunt, e.date_emprunt, e.id_livre, l.titre 
+            FROM emprunt e
+            JOIN livres l ON e.id_livre = l.id
+            WHERE e.retour = 0 AND e.id_livre = :id_livre";
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindParam(':id_livre', $idLivre, PDO::PARAM_INT);
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function marquerEmpruntCommeRendu(PDO $pdo, $idEmprunt) {
+    $sql = "UPDATE emprunt 
+            SET retour = 1, date_emprunt = CURDATE() 
+            WHERE id_emprunt = :id_emprunt AND retour = 0";
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindParam(':id_emprunt', $idEmprunt, PDO::PARAM_INT);
+    return $stmt->execute();
+}
 ?>
