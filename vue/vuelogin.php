@@ -26,7 +26,7 @@
     </form>
 
     <div class="register-link">
-        <p>Pas encore de compte ? <a href="../index.php?action=newuser">Créer un compte</a></p>
+        <p>Pas encore de compte ? <a href="./index.php?action=newuser">Créer un compte</a></p>
     </div>
   </div>
 </div>

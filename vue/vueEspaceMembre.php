@@ -42,6 +42,7 @@
         <button type="submit" name="rechercher" title="Rechercher le livre">
             Rechercher
         </button>
+
     </form>
 
     <h2>Liste des livres</h2>
@@ -55,6 +56,7 @@
                     <th>Date de sortie</th>
                     <th>Résumé</th>
                     <th>Action</th>
+                    <th>Retour</th>
                 </tr>
             </thead>
             <tbody>

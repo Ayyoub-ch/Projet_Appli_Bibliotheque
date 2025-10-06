@@ -9,6 +9,8 @@
             <a href="https://www.Instagram.com"> <img src="img/logo-instagram.png" target="_blank" alt="Instagram"> </a>
             <a href="https://www.discord.com"> <img src="img/logo-discord.png" target="_blank" alt="Discord"> </a>
         </ul>
+        </br>
+        <p> <a href="index.php?action=politique">Consultez notre politique de confidentialité</a> </p>
     </footer>
 </body>
 </html>

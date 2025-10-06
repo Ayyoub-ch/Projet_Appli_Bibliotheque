@@ -4,9 +4,9 @@
 function connect()
 {
     $host = 'localhost';
-    $db = 'dblogin4206';
-    $user = 'login4206';
-    $pass = 'IFdNvmUtdcfWsDE';
+    $db = 'dblogin4363';
+    $user = 'login4192';
+    $pass = 'AEnRHJpvGnQmeQg';
     $charset = 'utf8mb4';
 
     $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
@@ -254,5 +254,10 @@ function createUser(PDO $pdo, string $username, string $password): bool {
     $stmt = $pdo->prepare('INSERT INTO utilisateurs (username, password) VALUES (?, ?)');
     return $stmt->execute([$username, $hashedPassword]);
 }
-
+/*
+function retourLivre($pdo){
+    $stmt = $pdo->prepare('UPDATE emprunt SET retour = 1 WHERE id_livre = :id_livre AND retour = 0');
+    return $stmt->execute
+}
+*/
 ?>
