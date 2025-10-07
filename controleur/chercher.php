@@ -25,4 +25,8 @@ $cotationsDisponibles = $pdo->query('SELECT DISTINCT cotation FROM livres ORDER 
 $anneesDisponibles = $pdo->query('SELECT DISTINCT YEAR(date_sortie) as annee FROM livres ORDER BY annee DESC')->fetchAll();
 $livres = chercherLivres($pdo, $titre, $auteur, $genreSelectionne, $dateSortie, $cotationSelectionnee, $id);
 
+// Debug: Check if images are being retrieved
+// Remove this after fixing
+// error_log("Debugging images: " . print_r(array_column($livres, 'image'), true));
+
 include 'vue/vueChercher.php';

@@ -17,7 +17,8 @@ function controleurPrincipal($action)
     $lesActions['scanner'] = 'scannerLivre.php';
     $lesActions['modifierUser'] = 'ModifierUser.php'; // Added new action for user modification
     $lesActions['politique'] = 'politique.php';
-    
+    $lesActions['statistique'] = 'statistique.php';
+
 
     if (array_key_exists($action, $lesActions)) {
         return $lesActions[$action];

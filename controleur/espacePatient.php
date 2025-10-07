@@ -46,6 +46,5 @@ $livres = $stmt->fetchAll(PDO::FETCH_ASSOC);
 disconnect($conn);
 
 require __DIR__ . '/../vue/vueEspacePatient.php';
-include_once '/vue/vueEspacePatient.php';
 echo '<link rel="stylesheet" href="css/patient.css">';
 ?>

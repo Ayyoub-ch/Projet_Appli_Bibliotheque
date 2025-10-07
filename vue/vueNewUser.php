@@ -12,7 +12,7 @@
                   <p>Redirection vers la connexion...</p>
                   <script>
                     setTimeout(() => {
-                        window.location.href = './index.php?action=login';
+                        window.location.href = '../index.php?action=login';
                     }, 3000);
                   </script>
               </div>
@@ -43,7 +43,7 @@
             <label class="checkbox-container">
                 <input type="checkbox" name="accept_terms" required <?= isset($_POST['accept_terms']) ? 'checked' : '' ?>>
                 <span class="checkmark"></span>
-                J'ai lu et j'accepte la <a href="index.php?action=politique">politique de confidientialité</a>
+                J'accepte les conditions d'utilisation
             </label>
         </div>
         

@@ -1,5 +1,4 @@
-
-    <link rel="stylesheet" href="css/chercher.css">
+<link rel="stylesheet" href="css/chercher.css">
 
     <div class="container">
         <h1>Recherche de livres</h1>
@@ -66,12 +65,26 @@
                         <?php foreach ($livres as $livre) : ?>
                             <article class="book-card">
                                 <a href="index.php?action=detail-livre&id=<?= $livre['id'] ?>" class="book-link">
-                                    <h3><?= htmlspecialchars($livre['titre']) ?></h3>
-                                    <div class="book-meta">
-                                        <span class="genre"><?= htmlspecialchars($livre['nom_genre']) ?></span>
-                                        <?php if (!empty($livre['auteur'])) : ?>
-                                            <span class="author"><?= htmlspecialchars($livre['auteur']) ?></span>
-                                        <?php endif; ?>
+                                    
+                                    <!-- Afficher la couverture du livre -->
+                                    <?php if (!empty($livre['image'])) : ?>
+                                        <div class="book-cover">
+                                            <img src="data:image/jpeg;base64,<?= base64_encode($livre['image']) ?>" alt="Couverture de <?= htmlspecialchars($livre['titre']) ?>" class="cover-image">
+                                        </div>
+                                    <?php else : ?>
+                                        <div class="book-cover no-cover">
+                                            <span class="no-cover-text">Pas de couverture</span>
+                                        </div>
+                                    <?php endif; ?>
+                                    
+                                    <div class="book-info">
+                                        <h3><?= htmlspecialchars($livre['titre']) ?></h3>
+                                        <div class="book-meta">
+                                            <span class="genre"><?= htmlspecialchars($livre['nom_genre']) ?></span>
+                                            <?php if (!empty($livre['auteur'])) : ?>
+                                                <span class="author"><?= htmlspecialchars($livre['auteur']) ?></span>
+                                            <?php endif; ?>
+                                        </div>
                                     </div>
                                 </a>
                             </article>

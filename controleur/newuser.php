@@ -40,12 +40,13 @@ function validatePassword($password) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username']);
+    $email = trim($_POST['email']);
     $password = $_POST['password'];
     $confirmPassword = $_POST['confirm_password'];
     $acceptTerms = isset($_POST['accept_terms']);
 
     // Validation
-    if (empty($username) || empty($password) || empty($confirmPassword)) {
+    if (empty($username) || empty($email) || empty($password) || empty($confirmPassword)) {
         $message = '❌ Tous les champs sont obligatoires.';
         $messageType = 'error';
     } elseif (!$acceptTerms) {
@@ -53,6 +54,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $messageType = 'error';
     } elseif (strlen($username) < 3) {
         $message = '❌ Le nom d\'utilisateur doit contenir au moins 3 caractères.';
+        $messageType = 'error';
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $message = '❌ Veuillez saisir une adresse email valide.';
         $messageType = 'error';
     } else {
         $passwordErrors = validatePassword($password);
@@ -65,11 +69,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $pdo = connect();
             
-            if (createUser($pdo, $username, $password)) {
-                $message = '✅ Compte créé avec succès ! Vous pouvez maintenant vous connecter.';
-                $messageType = 'success';
-            } else {
-                $message = '❌ Ce nom d\'utilisateur est déjà pris.';
+            try {
+                if (createUserWithEmail($pdo, $username, $email, $password)) {
+                    $message = '✅ Compte créé avec succès ! Vous pouvez maintenant vous connecter.';
+                    $messageType = 'success';
+                } else {
+                    $message = '❌ Ce nom d\'utilisateur ou cette adresse email est déjà utilisé(e).';
+                    $messageType = 'error';
+                }
+            } catch (Exception $e) {
+                $message = '❌ Erreur lors de la création du compte. Veuillez réessayer.';
                 $messageType = 'error';
             }
             

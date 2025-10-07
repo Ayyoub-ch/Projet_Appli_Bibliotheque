@@ -1,5 +1,4 @@
 <?php
-   
     include "inc/header.inc";
     include "controleur/controleurPrincipal.php";
     
@@ -13,5 +12,4 @@
 
     include "controleur/$fichier";
     include "inc/footer.inc";
-
 ?>

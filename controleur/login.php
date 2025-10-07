@@ -9,8 +9,8 @@ $message = '';
 $messageType = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = trim($_POST['username']);
-    $password = $_POST['password'];
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
 
     // Validation
     if (empty($username) || empty($password)) {
@@ -19,22 +19,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $pdo = connect();
 
-        if (existe($pdo, $username)) {
-            $stmt = $pdo->prepare('SELECT password FROM utilisateurs WHERE username = ?');
-            $stmt->execute([$username]);
-            $hash = $stmt->fetchColumn();
-
-            if (password_verify($password, $hash)) {
-                $_SESSION['username'] = $username;
+        try {
+            $user = authenticateUser($pdo, $username, $password);
+            
+            if ($user) {
+                $_SESSION['username'] = $user['username'];
+                $_SESSION['user_id'] = $user['id'];
                 $_SESSION['connected'] = true;
-                $message = '✅ Connexion réussie, bienvenue ' . htmlspecialchars($username) . ' !';
+                $message = '✅ Connexion réussie, bienvenue ' . htmlspecialchars($user['username']) . ' !';
                 $messageType = 'success';
             } else {
-                $message = '❌ Mot de passe incorrect.';
+                $message = '❌ Nom d\'utilisateur ou mot de passe incorrect.';
                 $messageType = 'error';
             }
-        } else {
-            $message = "❌ Nom d'utilisateur inconnu.";
+        } catch (Exception $e) {
+            $message = '❌ Erreur de connexion. Veuillez réessayer.';
             $messageType = 'error';
         }
 

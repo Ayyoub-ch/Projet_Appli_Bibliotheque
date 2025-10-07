@@ -11,12 +11,12 @@
     <p>Trouvez vos livres en un clin d'œil grâce à notre moteur de recherche.</p>
   </div>
   <div class="feature-card">
-    <h3>*********</h3>
-    <p>**************************************</p>
+    <h3>Location de livres</h3>
+    <p>Louez vos livres préférés et gérez vos emprunts facilement.</p>
   </div>
   <div class="feature-card">
-    <h3>**********</h3>
-    <p>**************************************</p>
+    <h3>Lecture en ligne</h3>
+    <p>Lisez directement vos livres numérisés depuis notre plateforme.</p>
   </div>
 </section>
 <br><br><br><br>

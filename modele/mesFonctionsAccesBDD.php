@@ -3,10 +3,10 @@
 // Ajout de la fonction connecte
 function connect()
 {
-    $host = 'localhost';
-    $db = 'dblogin4363';
-    $user = 'login4192';
-    $pass = 'AEnRHJpvGnQmeQg';
+    $host = '192.168.1.156';
+    $db = 'projet';
+    $user = 'Rayan';
+    $pass = 'Rayan789';
     $charset = 'utf8mb4';
 
     $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
@@ -26,17 +26,14 @@ function disconnect(&$pdo)
     $pdo = null;
 }
 
-// Fonction qui retourne tous les livres (référence,titre,auteur et résumé)
 function getTousLesLivres(PDO $pdo, string $tri = 'cotation'): array {
-    // Liste des colonnes autorisées pour éviter toute injection
     $colonnesAutorisees = ['cotation', 'titre', 'auteur'];
 
-    // Sécurité : si la colonne demandée n'est pas autorisée, on remet par défaut sur 'cotation'
     if (!in_array($tri, $colonnesAutorisees)) {
         $tri = 'cotation';
     }
 
-    $sql = "SELECT cotation, titre, auteur, resume FROM livres ORDER BY $tri ASC";
+    $sql = "SELECT id, cotation, titre, auteur, resume, image FROM livres ORDER BY $tri ASC";
     $stmt = $pdo->query($sql);
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
@@ -139,22 +136,22 @@ function getDetailLivre($pdo, $id){
     return $livre;
 }
 
-function getanneesDisponibles($pdo, $dateSortie){
-    $pdo->prepare('SELECT DISTINCT YEAR(date_sortie) as annee FROM livres ORDER BY annee DESC');
-    $stmt->execute([$dateSortie]);
-    $livre = $stmt->fetch(PDO::FETCH_ASSOC);
+function getanneesDisponibles($pdo){
+    $stmt = $pdo->prepare('SELECT DISTINCT YEAR(date_sortie) as annee FROM livres ORDER BY annee DESC');
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
 function genresDisponibles($pdo){
-    $pdo->prepare('SELECT id_cotation, nom FROM genres');
-    $stmt->execute([$genre]);
-    $livre = $stmt->fetch(PDO::FETCH_ASSOC);
+    $stmt = $pdo->prepare('SELECT id_cotation, nom FROM genres');
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
 function cotationsDisponibles($pdo){
-    $pdo->prepare('SELECT DISTINCT cotation FROM livres ORDER BY cotation');
-    $stmt->execute([$cotation]);
-    $livre = $stmt->fetch(PDO::FETCH_ASSOC);
+    $stmt = $pdo->prepare('SELECT DISTINCT cotation FROM livres ORDER BY cotation');
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
 
@@ -193,7 +190,6 @@ function chercherLivres($pdo, $titre = '', $auteur = '', $genre = '', $annee = '
         $params[':id'] = $id;
     }
     
-
     $stmt = $pdo->prepare($sql);
     $stmt->execute($params);
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -216,9 +212,7 @@ function getUserByUsername(PDO $pdo, string $username): array|bool {
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
-/**
- * Update username for a user
- */
+
 function updateUsername(PDO $pdo, int $userId, string $newUsername): bool {
     // Check if username already exists
     if (existe($pdo, $newUsername)) {
@@ -230,7 +224,6 @@ function updateUsername(PDO $pdo, int $userId, string $newUsername): bool {
 }
 
 function updatePassword(PDO $pdo, int $userId, string $newPassword): bool {
-    // Hash the password using bcrypt
     $hashedPassword = password_hash($newPassword, PASSWORD_BCRYPT);
     
     $stmt = $pdo->prepare('UPDATE utilisateurs SET password = ? WHERE id = ?');
@@ -243,40 +236,75 @@ function getAllUsers(PDO $pdo): array {
 }
 
 function createUser(PDO $pdo, string $username, string $password): bool {
-    // Check if username already exists
     if (existe($pdo, $username)) {
-        return false; // Username already taken
+        return false; 
     }
     
-    // Hash the password using bcrypt
     $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
     
     $stmt = $pdo->prepare('INSERT INTO utilisateurs (username, password) VALUES (?, ?)');
     return $stmt->execute([$username, $hashedPassword]);
 }
-/*
-function retourLivre($pdo){
-    $stmt = $pdo->prepare('UPDATE emprunt SET retour = 1 WHERE id_livre = :id_livre AND retour = 0');
-    return $stmt->execute
+
+function getTotalLivres(PDO $pdo): int {
+    $stmt = $pdo->query('SELECT COUNT(*) FROM livres');
+    return $stmt->fetchColumn();
 }
-*/
-function getEmpruntsEnCoursByLivreId(PDO $pdo, $idLivre) {
-    $sql = "SELECT e.id_emprunt, e.date_emprunt, e.id_livre, l.titre 
-            FROM emprunt e
-            JOIN livres l ON e.id_livre = l.id
-            WHERE e.retour = 0 AND e.id_livre = :id_livre";
-    $stmt = $pdo->prepare($sql);
-    $stmt->bindParam(':id_livre', $idLivre, PDO::PARAM_INT);
-    $stmt->execute();
+
+function getLivresParGenre(PDO $pdo): array {
+    $stmt = $pdo->query('
+        SELECT g.nom as nom_genre, COUNT(l.id) as nombre 
+        FROM livres l 
+        LEFT JOIN genres g ON l.cotation = g.id_cotation 
+        GROUP BY g.nom 
+        ORDER BY nombre DESC
+    ');
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
-function marquerEmpruntCommeRendu(PDO $pdo, $idEmprunt) {
-    $sql = "UPDATE emprunt 
-            SET retour = 1, date_emprunt = CURDATE() 
-            WHERE id_emprunt = :id_emprunt AND retour = 0";
-    $stmt = $pdo->prepare($sql);
-    $stmt->bindParam(':id_emprunt', $idEmprunt, PDO::PARAM_INT);
-    return $stmt->execute();
+function getLivresParAnnee(PDO $pdo): array {
+    $stmt = $pdo->query('
+        SELECT YEAR(date_sortie) as annee, COUNT(*) as nombre 
+        FROM livres 
+        GROUP BY YEAR(date_sortie) 
+        ORDER BY annee DESC
+    ');
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
+
+function getLivresParAuteur(PDO $pdo): array {
+    $stmt = $pdo->query('
+        SELECT auteur, COUNT(*) as nombre 
+        FROM livres 
+        GROUP BY auteur 
+        ORDER BY nombre DESC 
+        LIMIT 10
+    ');
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function getLivresRecents(PDO $pdo): array {
+    $stmt = $pdo->query('
+        SELECT titre, auteur, date_sortie 
+        FROM livres 
+        ORDER BY id DESC 
+        LIMIT 5
+    ');
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function authenticateUser(PDO $pdo, string $username, string $password): array|bool {
+    $stmt = $pdo->prepare('SELECT id, username, password FROM utilisateurs WHERE username = ?');
+    $stmt->execute([$username]);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+    if ($user && password_verify($password, $user['password'])) {
+        // Remove password from returned array for security
+        unset($user['password']);
+        return $user;
+    }
+    
+    return false;
+}
+
 ?>
