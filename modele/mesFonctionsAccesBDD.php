@@ -307,4 +307,16 @@ function authenticateUser(PDO $pdo, string $username, string $password): array|b
     return false;
 }
 
+
+//Fonction donnant les informations pour le fichier json
+function getUser(PDO $pdo): array
+{
+    $stmt = $pdo->query("SELECT username, password FROM utilisateurs WHERE `group`= 'patient' ");
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+}
+
+//Fonction supprimant le mdp pour le mdp oublié
+function supprMDP($pdo, $username){
+    $stmt = $pdo->query("UPDATE utilisateurs SET password = ? WHERE id = ? ");
+}
 ?>

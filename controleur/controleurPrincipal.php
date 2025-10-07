@@ -14,6 +14,7 @@ function controleurPrincipal($action)
     $lesActions['patient'] = 'espacePatient.php';
     $lesActions['detail-livre'] = 'detailLivre.php';
     $lesActions['modifierLivre'] = 'modifierLivre.php';
+    $lesActions['emprunter'] = 'emprunterLivre.php';
     $lesActions['scanner'] = 'scannerLivre.php';
     $lesActions['modifierUser'] = 'ModifierUser.php'; // Added new action for user modification
     $lesActions['politique'] = 'politique.php';

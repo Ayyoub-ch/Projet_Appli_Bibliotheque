@@ -9,8 +9,8 @@ $message = '';
 $messageType = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = trim($_POST['username'] ?? '');
-    $password = $_POST['password'] ?? '';
+    $username = trim($_POST['username']);
+    $password = $_POST['password'];
 
     // Validation
     if (empty($username) || empty($password)) {
@@ -19,21 +19,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $pdo = connect();
 
-        try {
-            $user = authenticateUser($pdo, $username, $password);
-            
+        if (existe($pdo, $username)) {
+            // On récupère le mot de passe et le groupe en même temps
+            $stmt = $pdo->prepare('SELECT password, `group` FROM utilisateurs WHERE username = ?');
+            $stmt->execute([$username]);
+            $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            // Vérification du mot de passe
             if ($user) {
-                $_SESSION['username'] = $user['username'];
-                $_SESSION['user_id'] = $user['id'];
-                $_SESSION['connected'] = true;
-                $message = '✅ Connexion réussie, bienvenue ' . htmlspecialchars($user['username']) . ' !';
-                $messageType = 'success';
+                // debug : vérifier la valeur du hash en base
+                // var_dump($user['password']); exit;
+
+                // On s'assure que le mot de passe est bien un hash valide
+                if (password_verify($password, $user['password'])) {
+                    // On stocke les infos en session
+                    $_SESSION['username'] = $username;
+                    $_SESSION['connected'] = true;
+                    $_SESSION['group'] = $user['group'];
+
+
+                // Redirection directe selon le group
+                if ($user['group'] === 'admin') {
+                    header('Location: index.php?action=membre');
+                    exit;
+                } else {
+                    header('Location: index.php?action=patient');
+                    exit;
+                }
             } else {
-                $message = '❌ Nom d\'utilisateur ou mot de passe incorrect.';
+                $message = '❌ Mot de passe incorrect.';
                 $messageType = 'error';
             }
-        } catch (Exception $e) {
-            $message = '❌ Erreur de connexion. Veuillez réessayer.';
+        } else {
+            $message = "❌ Nom d'utilisateur inconnu.";
             $messageType = 'error';
         }
 
@@ -41,7 +59,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-require __DIR__ . '/../vue/vuelogin.php';
+}
 
-echo '<link rel="stylesheet" type="text/css" href="../css/login.css">';
+require __DIR__ . '/../vue/vuelogin.php';
+echo '<link rel="stylesheet" type="text/css" href="css/login.css">';
 ?>

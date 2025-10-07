@@ -9,9 +9,9 @@
           <?php if (!empty($_SESSION['connected']) && $_SESSION['connected'] === true): ?>
               <div class="redirection-container">
                   <p>Redirection en cours...</p>
-                  <script>
+                  <script> 
                     setTimeout(() => {
-                        window.location.href = '../index.php?action=membre';
+                        window.location.href = 'index.php?action=patient';
                     }, 2000);
                   </script>
               </div>
@@ -27,6 +27,7 @@
 
     <div class="register-link">
         <p>Pas encore de compte ? <a href="../index.php?action=newuser">Créer un compte</a></p>
+        <br><p>Vous ne vous en souvenez plus ? <a href="../index.php?action=setUser">Mot de passe oublié</a></p>
     </div>
   </div>
 </div>

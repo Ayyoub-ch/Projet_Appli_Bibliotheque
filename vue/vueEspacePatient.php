@@ -5,23 +5,19 @@
            border-radius: 5px; text-decoration: none; font-weight: bold;">
             Déconnexion
         </a>
+        <a href="index.php?action=export_data"
+           style="background-color: #27B4F5; color: #fff; padding: 8px 12px;
+           border-radius: 5px; text-decoration: none; font-weight: bold;">
+            Télécharger les données
+        </a>
     </div>
 
     <h1>Interface Patient</h1>
     <p>Bienvenue, <?= htmlspecialchars($_SESSION['username']) ?> !</p>
 
-    <h2>Ajouter un livre</h2>
-    <form method="POST" action="index.php?action=membre">
-        <input type="text" name="titre" placeholder="Titre" required>
-        <input type="text" name="auteur" placeholder="Auteur" required>
-        <input type="date" name="date_sortie" required>
-        <input type="text" name="resume" placeholder="Résumé" required>
-        <button type="submit" name="ajouter" title="Ajouter le livre">Ajouter</button>
-    </form>
-
 
     <h2>Rechercher un livre</h2>
-    <form method="POST" action="index.php?action=membre">
+    <form method="POST" action="index.php?action=patient">
         <input type="text" name="titre" placeholder="Titre" >
         <input type="text" name="auteur" placeholder="Auteur">
 
@@ -52,12 +48,14 @@
                         <td><?= htmlspecialchars($livre['date_sortie']) ?></td>
                         <td><?= htmlspecialchars($livre['resume']) ?></td>
                         <td>
-                            <form method="POST" action="index.php?action=membre" onsubmit="return confirm('Supprimer définitivement ?');">
-                                <input type="hidden" name="supprimer" value="<?= htmlspecialchars($livre['id']) ?>">
-                                <button type="submit" title="Supprimer le livre" style="background: none; border: none; cursor: pointer;">
-                                    🗑️
-                                </button>
-                            </form>
+                        <form method="GET" action="index.php">
+                            <input type="hidden" name="action" value="emprunter">
+                            <input type="hidden" name="id" value="<?= htmlspecialchars($livre['id']) ?>">
+                            <button type="submit" title="Emprunter ce livre" style="background-color: #2ecc71; color: #fff; padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer;">
+                                Emprunter
+                            </button>
+                        </form>
+
                         </td>
                     </tr>
                 <?php endforeach; ?>

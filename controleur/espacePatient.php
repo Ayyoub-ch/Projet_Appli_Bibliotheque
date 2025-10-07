@@ -40,7 +40,7 @@ if (isset($_POST['supprimer'])) {
 */
 
 // Récupérer tous les livres
-$stmt = $conn->query('SELECT * FROM livres ORDER BY id DESC');
+$stmt = $conn->query('SELECT * FROM livres ORDER BY id ASC');
 $livres = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 disconnect($conn);
