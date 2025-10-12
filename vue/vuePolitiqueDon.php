@@ -5,6 +5,7 @@ setlocale(LC_TIME, 'fr_FR.utf8', 'fra');
 ?>
 <div class="container">
     <h1>Vos données, notre engagement</h1>
+    <p>Nous savons que la protection de la vie privée est une préoccupation majeure pour beaucoup</p>
     <p>Nous collectons et utilisons vos données uniquement pour gérer les services de la bibliothèque de l'hôpital tels que la gestion des emprunts par les bibliothécaires et les demandes de contact. Nous nous tenons à protéger vos données et ne les partageons pas sans votre accord.</p>
 
     <h2>1. Quelles informations collectons-nous ?</h2>
@@ -40,9 +41,10 @@ setlocale(LC_TIME, 'fr_FR.utf8', 'fra');
     <h2>6. Durée pendant laquelle vos données sont conservées</h2>
     <p>Un an après votre dernière connexion, l'intégralité de vos données sont supprimées.</p>
 
-    <h2>7. Les témoins de connexion</h2>
+    <h2>7. Les cookies</h2>
     <p>Nous n'avons recourt à aucun enregistrement de cookie afin de vous diffuser des annonces publicitaires ou pour communiquer vos informations pour des fins publicitaires.</p>
     <p>Nous n'avons absolument pas d’objectifs à donner la possibilité à un tiers d'accéder ou de collecter vos informations personnelles.</p>
+    <p>Nous utilisons notre base de données à travers un serveur proxy pour masquer aux pirates informatique vos cookies et votre adresse IP.</p>
 
     <h3>Coordonnées du Responsable de Traitement des données :</h3>
     <br>
