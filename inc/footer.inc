@@ -8,6 +8,7 @@
             <a href="https://www.youtube.com"> <img src="img/logo-youtube.png" target="_blank" alt="Youtube"> </a>
             <a href="https://www.Instagram.com"> <img src="img/logo-instagram.png" target="_blank" alt="Instagram"> </a>
             <a href="https://www.discord.com"> <img src="img/logo-discord.png" target="_blank" alt="Discord"> </a>
+            <h3><a href='index.php?action=politique'>Consulter notre politique de confidentailité</a></h3>
         </ul>
     </footer>
 </body>
