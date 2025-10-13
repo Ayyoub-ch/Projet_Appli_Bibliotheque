@@ -15,11 +15,15 @@ if (session_status() == PHP_SESSION_NONE) {
 <body>
     <header>
         <div class="login-button">
-            <?php if (isset($_SESSION['connected']) && $_SESSION['connected'] === true): ?>
-                <span class="user-greeting">Bonjour <?php echo htmlspecialchars($_SESSION['username']); ?></span>
-                <a href="index.php?action=logout" class="btn-logout">Déconnexion</a>
-            <?php else: ?>
-                <a href="index.php?action=login" class="btn-login">Connexion</a>
+            <?php 
+            $isLogoutPage = (isset($_GET['action']) && $_GET['action'] === 'logout');
+            if (!$isLogoutPage): ?>
+                <?php if (isset($_SESSION['connected']) && $_SESSION['connected'] === true): ?>
+                    <span class="user-greeting">Bonjour <?php echo htmlspecialchars($_SESSION['username']); ?></span>
+                    <a href="index.php?action=logout" class="btn-logout">Déconnexion</a>
+                <?php else: ?>
+                    <a href="index.php?action=login" class="btn-login">Connexion</a>
+                <?php endif; ?>
             <?php endif; ?>
         </div>
         <div class="navigation">
