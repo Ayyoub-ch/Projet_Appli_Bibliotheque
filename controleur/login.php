@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $user = null;
             
             foreach ($users as $userData) {
-                $decryptedEmail = decrypterEmail($userData['email']);
+                $decryptedEmail = dechiffrerEmail($userData['email']);
                 if ($decryptedEmail === $usernameOrEmail) {
                     $user = $userData;
                     break;

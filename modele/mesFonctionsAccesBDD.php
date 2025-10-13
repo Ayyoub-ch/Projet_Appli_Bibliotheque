@@ -1,6 +1,6 @@
 <?php
 
-// Inclusion des fonctions de cryptage d'email
+// Inclusion des fonctions de chiffrement d'email
 require_once __DIR__ . '/../autre/mesFonctionsDivers.php';
 
 // Ajout de la fonction connecte
@@ -209,7 +209,7 @@ function getUserById(PDO $pdo, int $userId): array|bool {
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
     
     if ($user && !empty($user['email'])) {
-        $user['email'] = decrypterEmail($user['email']); // Décrypter l'email
+        $user['email'] = dechiffrerEmail($user['email']); // Déchiffrer l'email
     }
     
     return $user;
@@ -261,7 +261,7 @@ function createUserWithEmail(PDO $pdo, string $username, string $email, string $
     }
     
     $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
-    $encryptedEmail = crypterEmail($email);
+    $encryptedEmail = chiffrerEmail($email);
     
     if ($encryptedEmail === false) {
         return false; // Email invalide

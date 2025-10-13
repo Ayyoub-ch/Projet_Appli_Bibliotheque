@@ -5,8 +5,8 @@
     <!-- Admin Actions Menu -->
     <div class="admin-actions" style="display: flex; justify-content: center; margin-bottom: 20px;">
         <a href="index.php?action=modifierUser" 
-           style="background-color: var(--button-bg); color: var(--surface); padding: 10px 15px;
-           border-radius: 5px; text-decoration: none; font-weight: bold; margin: 0 10px;">
+            style="background-color: var(--button-bg); color: var(--surface); padding: 10px 15px;
+            border-radius: 5px; text-decoration: none; font-weight: bold; margin: 0 10px;">
             Gérer les utilisateurs
         </a>
         <a href="index.php?action=statistique" 
