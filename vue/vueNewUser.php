@@ -23,6 +23,8 @@
     <form method="POST" action="">
         <input type="text" name="username" placeholder="Nom d'utilisateur" required value="<?= isset($_POST['username']) ? htmlspecialchars($_POST['username']) : '' ?>">
         
+        <input type="email" name="email" placeholder="Adresse email" required value="<?= isset($_POST['email']) ? htmlspecialchars($_POST['email']) : '' ?>">
+        
         <div class="password-container">
             <input type="password" name="password" id="password" placeholder="Mot de passe" required>
             <div class="password-help">

@@ -20,7 +20,7 @@
     </div>
 
     <form method="POST" action="">
-        <input type="text" name="username" placeholder="Nom d'utilisateur" required value="<?= isset($_POST['username']) ? htmlspecialchars($_POST['username']) : '' ?>">
+        <input type="text" name="username" placeholder="Nom d'utilisateur ou email" required value="<?= isset($_POST['username']) ? htmlspecialchars($_POST['username']) : '' ?>">
         <input type="password" name="password" placeholder="Mot de passe" required>
         <button type="submit">Se connecter</button>
     </form>

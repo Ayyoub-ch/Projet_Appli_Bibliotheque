@@ -78,7 +78,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $messageType = 'error';
                 }
             } catch (Exception $e) {
-                $message = '❌ Erreur lors de la création du compte. Veuillez réessayer.';
+                // Debug: afficher l'erreur détaillée (à supprimer en production)
+                error_log("Erreur création utilisateur: " . $e->getMessage());
+                $message = '❌ Erreur lors de la création du compte: ' . $e->getMessage();
                 $messageType = 'error';
             }
             

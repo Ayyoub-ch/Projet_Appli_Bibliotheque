@@ -1,10 +1,13 @@
 <?php
 
+// Inclusion des fonctions de cryptage d'email
+require_once __DIR__ . '/../autre/mesFonctionsDivers.php';
+
 // Ajout de la fonction connecte
 function connect()
 {
-    $host = '192.168.1.156';
-    $db = 'projet';
+    $host = 'localhost';
+    $db = 'biblioteque';    
     $user = 'Rayan';
     $pass = 'Rayan789';
     $charset = 'utf8mb4';
@@ -201,9 +204,15 @@ function mettreAJourLivre($pdo, $id, $titre, $auteur, $date_sortie, $resume) {
 }
 
 function getUserById(PDO $pdo, int $userId): array|bool {
-    $stmt = $pdo->prepare('SELECT id, username FROM utilisateurs WHERE id = ?');
+    $stmt = $pdo->prepare('SELECT id, username, email FROM utilisateurs WHERE id = ?');
     $stmt->execute([$userId]);
-    return $stmt->fetch(PDO::FETCH_ASSOC);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+    if ($user && !empty($user['email'])) {
+        $user['email'] = decrypterEmail($user['email']); // Décrypter l'email
+    }
+    
+    return $user;
 }
 
 function getUserByUsername(PDO $pdo, string $username): array|bool {
@@ -242,8 +251,40 @@ function createUser(PDO $pdo, string $username, string $password): bool {
     
     $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
     
-    $stmt = $pdo->prepare('INSERT INTO utilisateurs (username, password) VALUES (?, ?)');
-    return $stmt->execute([$username, $hashedPassword]);
+    $stmt = $pdo->prepare('INSERT INTO utilisateurs (username, password, `group`) VALUES (?, ?, ?)');
+    return $stmt->execute([$username, $hashedPassword, 'patient']);
+}
+
+function createUserWithEmail(PDO $pdo, string $username, string $email, string $password): bool {
+    if (existe($pdo, $username)) {
+        return false; 
+    }
+    
+    $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
+    $encryptedEmail = crypterEmail($email);
+    
+    if ($encryptedEmail === false) {
+        return false; // Email invalide
+    }
+    
+    // Vérifier si la colonne email existe
+    try {
+        $stmt = $pdo->prepare('DESCRIBE utilisateurs');
+        $stmt->execute();
+        $columns = $stmt->fetchAll(PDO::FETCH_COLUMN);
+        
+        if (in_array('email', $columns)) {
+            // La colonne email existe, utiliser la requête avec email
+            $stmt = $pdo->prepare('INSERT INTO utilisateurs (username, password, email, `group`) VALUES (?, ?, ?, ?)');
+            return $stmt->execute([$username, $hashedPassword, $encryptedEmail, 'patient']);
+        } else {
+            // La colonne email n'existe pas, utiliser createUser classique
+            return createUser($pdo, $username, $password);
+        }
+    } catch (Exception $e) {
+        // En cas d'erreur, essayer createUser classique
+        return createUser($pdo, $username, $password);
+    }
 }
 
 function getTotalLivres(PDO $pdo): int {

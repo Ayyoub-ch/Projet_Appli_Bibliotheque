@@ -9,36 +9,44 @@ $message = '';
 $messageType = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = trim($_POST['username']);
+    $usernameOrEmail = trim($_POST['username']);
     $password = $_POST['password'];
 
     // Validation
-    if (empty($username) || empty($password)) {
+    if (empty($usernameOrEmail) || empty($password)) {
         $message = '❌ Tous les champs sont obligatoires.';
         $messageType = 'error';
     } else {
         $pdo = connect();
 
-        if (existe($pdo, $username)) {
-            // On récupère le mot de passe et le groupe en même temps
-            $stmt = $pdo->prepare('SELECT password, `group` FROM utilisateurs WHERE username = ?');
-            $stmt->execute([$username]);
-            $user = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (filter_var($usernameOrEmail, FILTER_VALIDATE_EMAIL)) {
+            $stmt = $pdo->query('SELECT username, password, `group`, email FROM utilisateurs WHERE email IS NOT NULL');
+            $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            $user = null;
+            
+            foreach ($users as $userData) {
+                $decryptedEmail = decrypterEmail($userData['email']);
+                if ($decryptedEmail === $usernameOrEmail) {
+                    $user = $userData;
+                    break;
+                }
+            }
+        } else {
+            if (existe($pdo, $usernameOrEmail)) {
+                $stmt = $pdo->prepare('SELECT username, password, `group` FROM utilisateurs WHERE username = ?');
+                $stmt->execute([$usernameOrEmail]);
+                $user = $stmt->fetch(PDO::FETCH_ASSOC);
+            } else {
+                $user = null;
+            }
+        }
 
-            // Vérification du mot de passe
-            if ($user) {
-                // debug : vérifier la valeur du hash en base
-                // var_dump($user['password']); exit;
+        if ($user) {
+            if (password_verify($password, $user['password'])) {
+                $_SESSION['username'] = $user['username'];
+                $_SESSION['connected'] = true;
+                $_SESSION['group'] = $user['group'];
 
-                // On s'assure que le mot de passe est bien un hash valide
-                if (password_verify($password, $user['password'])) {
-                    // On stocke les infos en session
-                    $_SESSION['username'] = $username;
-                    $_SESSION['connected'] = true;
-                    $_SESSION['group'] = $user['group'];
-
-
-                // Redirection directe selon le group
                 if ($user['group'] === 'admin') {
                     header('Location: index.php?action=membre');
                     exit;
@@ -51,14 +59,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $messageType = 'error';
             }
         } else {
-            $message = "❌ Nom d'utilisateur inconnu.";
+            $message = "❌ Identifiant inconnu.";
             $messageType = 'error';
         }
 
         disconnect($pdo);
     }
-}
-
 }
 
 require __DIR__ . '/../vue/vuelogin.php';
