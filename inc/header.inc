@@ -1,3 +1,9 @@
+<?php
+// Démarrer la session si elle n'est pas déjà démarrée
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,7 +15,12 @@
 <body>
     <header>
         <div class="login-button">
-            <a href="index.php?action=login" class="btn-login">Connexion</a>
+            <?php if (isset($_SESSION['connected']) && $_SESSION['connected'] === true): ?>
+                <span class="user-greeting">Bonjour <?php echo htmlspecialchars($_SESSION['username']); ?></span>
+                <a href="index.php?action=logout" class="btn-logout">Déconnexion</a>
+            <?php else: ?>
+                <a href="index.php?action=login" class="btn-login">Connexion</a>
+            <?php endif; ?>
         </div>
         <div class="navigation">
             <h1>La Plume Digitale</h1>

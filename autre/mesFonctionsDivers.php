@@ -10,7 +10,6 @@ function crypterEmail($email) {
         return false;
     }
     
-    // Clé fixe pour le cryptage (à garder secrète)
     $key = hash('sha256', 'BibliothequeSecretKey2025');
     
     $method = 'AES-256-CBC';
@@ -22,7 +21,6 @@ function crypterEmail($email) {
         return false;
     }
     
-    // Combiner IV et données cryptées, puis encoder en base64
     return base64_encode($iv . $encrypted);
 }
 
@@ -36,19 +34,16 @@ function decrypterEmail($encryptedEmail) {
         return false;
     }
     
-    // Même clé que pour le cryptage
     $key = hash('sha256', 'BibliothequeSecretKey2025');
     
     $method = 'AES-256-CBC';
     
-    // Décoder depuis base64
     $data = base64_decode($encryptedEmail);
     
     if ($data === false || strlen($data) < 16) {
         return false;
     }
     
-    // Extraire IV (16 premiers octets) et données cryptées
     $iv = substr($data, 0, 16);
     $encrypted = substr($data, 16);
     

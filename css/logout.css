@@ -1,0 +1,145 @@
+:root {
+  --bg: #f5f0e1;
+  --header-from: #5b4033;
+  --header-to: #3e2a1f;
+  --btn-leather: #8c5e3c;
+  --btn-leather-hover: #a37049;
+  --accent: #d4a373;
+  --text: #2d1b0e;
+  --surface: #ffffff;
+  --muted: #7a6a58;
+  --success: #27ae60;
+  --success-light: #d5f4e6;
+}
+
+/* Style pour la zone main contenant le logout */
+main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 200px); /* Ajuster selon la hauteur du header/footer */
+  padding: 40px 20px;
+}
+
+.logout-container {
+  background: var(--surface);
+  padding: 60px 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 500px;
+  width: 90%;
+  border: 2px solid var(--accent);
+}
+
+.logout-icon {
+  font-size: 4rem;
+  color: var(--success);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.logout-title {
+  font-size: 2.5rem;
+  color: var(--header-from);
+  margin-bottom: 15px;
+  font-weight: 300;
+}
+
+.logout-message {
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.countdown-container {
+  background: var(--success-light);
+  padding: 20px;
+  border-radius: 15px;
+  margin: 30px 0;
+  border-left: 4px solid var(--success);
+}
+
+.countdown-text {
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.countdown {
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--success);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.countdown.pulse {
+  transform: scale(1.1);
+}
+
+.btn-login-redirect {
+  display: inline-block;
+  padding: 15px 30px;
+  background: linear-gradient(135deg, var(--btn-leather), var(--btn-leather-hover));
+  color: var(--surface);
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+.btn-login-redirect:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, var(--btn-leather-hover), var(--btn-leather));
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #e0e0e0;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--success), var(--accent));
+  width: 100%;
+  border-radius: 3px;
+  animation: progressReverse 5s linear forwards;
+}
+
+@keyframes progressReverse {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+@media (max-width: 768px) {
+  main {
+    min-height: calc(100vh - 150px);
+    padding: 20px 10px;
+  }
+  
+  .logout-container {
+    padding: 40px 20px;
+  }
+  
+  .logout-title {
+    font-size: 2rem;
+  }
+  
+  .countdown {
+    font-size: 2.5rem;
+  }
+}

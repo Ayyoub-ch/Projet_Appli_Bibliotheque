@@ -42,9 +42,23 @@ header {
   position: absolute;
   top: 20px;
   right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
 
-.btn-login {
+.user-greeting {
+  color: var(--surface);
+  font-weight: bold;
+  font-size: 14px;
+  padding: 10px 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.btn-login,
+.btn-logout {
   padding: 10px 20px;
   background: linear-gradient(
     135deg,
@@ -60,7 +74,8 @@ header {
   transition: transform 0.2s ease, box-shadow 0.3s ease;
 }
 
-.btn-login:hover {
+.btn-login:hover,
+.btn-logout:hover {
   transform: translateY(-3px);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
 }

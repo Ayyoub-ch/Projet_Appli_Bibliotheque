@@ -1,12 +1,4 @@
-<div class="container" style="position: relative;">
-    <div class="logout-button" style="position: absolute; top: 20px; right: 20px;">
-        <a href="index.php?action=logout"
-           style="background-color: #e74c3c; color: #fff; padding: 8px 12px;
-           border-radius: 5px; text-decoration: none; font-weight: bold;">
-            Déconnexion
-        </a>
-    </div>
-
+<div class="container">
     <h1>Interface Administration</h1>
     <p>Bienvenue, <?= htmlspecialchars($_SESSION['username']) ?> !</p>
 

@@ -30,8 +30,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-include __DIR__ . '/../inc/header.inc';
 echo '<link rel="stylesheet" type="text/css" href="css/modifierLivre.css">';
 include __DIR__ . '/../vue/vueModifierLivre.php';
-include __DIR__ . '/../inc/footer.inc';
 ?>
