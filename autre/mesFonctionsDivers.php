@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Crypte un email en utilisant AES-256-CBC
- * @param string $email L'email à crypter
- * @return string|false Email crypté encodé en base64 ou false en cas d'erreur
+ * Chiffre un email en utilisant AES-256-CBC
+ * @param string $email L'email à chiffrer
+ * @return string|false Email chiffré encodé en base64 ou false en cas d'erreur
  */
-function crypterEmail($email) {
+function chiffrerEmail($email) {
     if (empty($email)) {
         return false;
     }
@@ -25,11 +25,11 @@ function crypterEmail($email) {
 }
 
 /**
- * Décrypte un email crypté
- * @param string $encryptedEmail Email crypté encodé en base64
- * @return string|false Email décrypté ou false en cas d'erreur
+ * Déchiffre un email chiffré
+ * @param string $encryptedEmail Email chiffré encodé en base64
+ * @return string|false Email déchiffré ou false en cas d'erreur
  */
-function decrypterEmail($encryptedEmail) {
+function dechiffrerEmail($encryptedEmail) {
     if (empty($encryptedEmail)) {
         return false;
     }
