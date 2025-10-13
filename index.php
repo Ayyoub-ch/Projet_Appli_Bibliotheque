@@ -1,5 +1,4 @@
 <?php
-    include "inc/header.inc";
     include "controleur/controleurPrincipal.php";
     
     if (isset($_GET["action"])) {
@@ -10,6 +9,11 @@
 
     $fichier = controleurPrincipal($action);
 
-    include "controleur/$fichier";
-    include "inc/footer.inc";
+    if ($action === 'export_data') {
+        include "controleur/$fichier";
+    } else {
+        include "inc/header.inc";
+        include "controleur/$fichier";
+        include "inc/footer.inc";
+    }
 ?>
