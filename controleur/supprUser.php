@@ -19,7 +19,7 @@ if (!empty($username)) {
         session_destroy();
 
         // ✅ Redirection vers la page de connexion avec message
-        header("Location: ../vue/login.php?message=Utilisateur%20supprimé%20avec%20succès");
+        header("Location: index.php?action=login");
         exit;
     } else {
         echo "❌ Erreur : aucun utilisateur trouvé ou suppression échouée.";
