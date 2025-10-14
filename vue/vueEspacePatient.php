@@ -5,6 +5,11 @@
            border-radius: 5px; text-decoration: none; font-weight: bold;">
             Télécharger les données
         </a>
+        <a href="index.php?action=supprUser"
+           style="background-color: #e74c3c; color: #fff; padding: 8px 12px;
+           border-radius: 5px; text-decoration: none; font-weight: bold;">
+            Supprimer les données
+        </a>
     </div>
 
     <h1>Interface Patient</h1>

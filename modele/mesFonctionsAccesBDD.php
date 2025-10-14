@@ -357,7 +357,10 @@ function getUser(PDO $pdo): array
 }
 
 //Fonction supprimant le mdp pour le mdp oublié
-function supprMDP($pdo, $username){
-    $stmt = $pdo->query("UPDATE utilisateurs SET password = ? WHERE id = ? ");
+function supprUser($pdo, $username) {
+    $sql = "DELETE FROM utilisateurs WHERE username = :username";
+    $stmt = $pdo->prepare($sql);
+    $ok = $stmt->execute([':username' => $username]);
+    return $ok && $stmt->rowCount() > 0; // true si une ligne supprimée
 }
 ?>

@@ -27,7 +27,6 @@
 
     <div class="register-link">
         <p>Pas encore de compte ? <a href="../index.php?action=newuser">Créer un compte</a></p>
-        <br><p>Vous ne vous en souvenez plus ? <a href="../index.php?action=setUser">Mot de passe oublié</a></p>
     </div>
   </div>
 </div>

@@ -18,6 +18,7 @@ function controleurPrincipal($action)
     $lesActions['emprunter'] = 'emprunterLivre.php';
     $lesActions['scanner'] = 'scannerLivre.php';
     $lesActions['modifierUser'] = 'ModifierUser.php';
+    $lesActions['supprUser'] = 'supprUser.php';
     $lesActions['politique'] = 'politique.php';
     $lesActions['statistique'] = 'statistique.php';
     $lesActions['export_data'] = 'export_data.php';
