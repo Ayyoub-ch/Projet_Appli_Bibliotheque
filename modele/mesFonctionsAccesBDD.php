@@ -363,4 +363,20 @@ function supprUser($pdo, $username) {
     $ok = $stmt->execute([':username' => $username]);
     return $ok && $stmt->rowCount() > 0; // true si une ligne supprimée
 }
+
+function getScansByLivre(PDO $pdo, int $livreId): array {
+    $dir = dirname(__DIR__) . '/scans/' . $livreId . '/';
+    if (!is_dir($dir)) {
+        return [];
+    }
+    $scans = [];
+    foreach (scandir($dir) as $file) {
+        if ($file === '.' || $file === '..') continue;
+        $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+        if (in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'])) {
+            $scans[] = ['filename' => $file, 'description' => ''];
+        }
+    }
+    return $scans;
+}
 ?>
