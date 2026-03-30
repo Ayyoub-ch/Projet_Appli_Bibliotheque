@@ -114,6 +114,15 @@ nav a:hover {
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
 }
 
+nav a.nav-admin {
+  background: linear-gradient(135deg, #3e2a1f, #5b4033);
+  border: 2px solid var(--accent);
+}
+
+nav a.nav-admin:hover {
+  background: linear-gradient(135deg, #5b4033, #8c5e3c);
+}
+
 .search-bar {
   position: absolute;
   top: 70%;

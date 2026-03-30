@@ -240,8 +240,36 @@ function updatePassword(PDO $pdo, int $userId, string $newPassword): bool {
 }
 
 function getAllUsers(PDO $pdo): array {
-    $stmt = $pdo->query('SELECT id, username FROM utilisateurs ORDER BY id');
+    $stmt = $pdo->query('SELECT id, username, `group` FROM utilisateurs ORDER BY id');
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function deleteUserById(PDO $pdo, int $id): bool {
+    $stmt = $pdo->prepare('DELETE FROM utilisateurs WHERE id = ?');
+    $stmt->execute([$id]);
+    return $stmt->rowCount() > 0;
+}
+
+function updateUserGroup(PDO $pdo, int $id, string $group): bool {
+    $allowed = ['patient', 'admin'];
+    if (!in_array($group, $allowed)) return false;
+    $stmt = $pdo->prepare('UPDATE utilisateurs SET `group` = ? WHERE id = ?');
+    return $stmt->execute([$group, $id]);
+}
+
+function ajouterLivrePDO(PDO $pdo, string $titre, string $auteur, string $date_sortie, string $resume, string $cotation, ?string $imageData): bool {
+    $stmt = $pdo->prepare('INSERT INTO livres (titre, auteur, date_sortie, resume, cotation, image) VALUES (?, ?, ?, ?, ?, ?)');
+    return $stmt->execute([$titre, $auteur, $date_sortie, $resume, $cotation, $imageData]);
+}
+
+function updateLivreAvecImage(PDO $pdo, int $id, string $titre, string $auteur, string $date_sortie, string $resume, string $cotation, ?string $imageData): bool {
+    if ($imageData !== null) {
+        $stmt = $pdo->prepare('UPDATE livres SET titre=?, auteur=?, date_sortie=?, resume=?, cotation=?, image=? WHERE id=?');
+        return $stmt->execute([$titre, $auteur, $date_sortie, $resume, $cotation, $imageData, $id]);
+    } else {
+        $stmt = $pdo->prepare('UPDATE livres SET titre=?, auteur=?, date_sortie=?, resume=?, cotation=? WHERE id=?');
+        return $stmt->execute([$titre, $auteur, $date_sortie, $resume, $cotation, $id]);
+    }
 }
 
 function createUser(PDO $pdo, string $username, string $password): bool {

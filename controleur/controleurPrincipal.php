@@ -7,7 +7,7 @@ function controleurPrincipal($action)
     $lesActions['chercher'] = 'chercher.php';
     $lesActions['livres'] = 'livres.php';
     $lesActions['accès'] = 'acces.php';
-    $lesActions['contact'] = 'contact.php';
+    $lesActions['contact'] = 'acces.php';
     $lesActions['login'] = 'login.php';
     $lesActions['logout'] = 'logout.php';
     $lesActions['newuser'] = 'newuser.php'; 
@@ -22,6 +22,7 @@ function controleurPrincipal($action)
     $lesActions['politique'] = 'politique.php';
     $lesActions['statistique'] = 'statistique.php';
     $lesActions['export_data'] = 'export_data.php';
+    $lesActions['adminUsers'] = 'ModifierUser.php';
 
 
     if (array_key_exists($action, $lesActions)) {

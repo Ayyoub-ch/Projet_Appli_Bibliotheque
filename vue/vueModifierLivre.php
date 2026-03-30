@@ -1,21 +1,61 @@
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/espaceMembre.css">
+
 <div class="container">
     <h1>Modifier le livre</h1>
 
-    <form method="POST">
-        <label for="titre">Titre :</label>
-        <input type="text" id="titre" name="titre" value="<?= htmlspecialchars($livre['titre']) ?>" required>
+    <?php if (!empty($erreur)): ?>
+        <div class="alert alert-error"><?= htmlspecialchars($erreur) ?></div>
+    <?php endif; ?>
 
-        <label for="auteur">Auteur :</label>
-        <input type="text" id="auteur" name="auteur" value="<?= htmlspecialchars($livre['auteur']) ?>" required>
+    <section class="admin-section">
+        <form method="POST" action="index.php?action=modifierLivre&id=<?= $livre['id'] ?>" enctype="multipart/form-data" class="form-grid">
 
-        <label for="date_sortie">Date de sortie :</label>
-        <input type="date" id="date_sortie" name="date_sortie" value="<?= htmlspecialchars($livre['date_sortie']) ?>" required>
+            <div class="form-group">
+                <label>Titre *</label>
+                <input type="text" name="titre" value="<?= htmlspecialchars($livre['titre']) ?>" required>
+            </div>
 
-        <label for="resume">Résumé :</label>
-        <textarea id="resume" name="resume" required><?= htmlspecialchars($livre['resume']) ?></textarea>
+            <div class="form-group">
+                <label>Auteur *</label>
+                <input type="text" name="auteur" value="<?= htmlspecialchars($livre['auteur']) ?>" required>
+            </div>
 
-        <button type="submit">Sauvegarder les modifications</button>
-    </form>
+            <div class="form-group">
+                <label>Date de sortie *</label>
+                <input type="date" name="date_sortie" value="<?= htmlspecialchars($livre['date_sortie']) ?>" required>
+            </div>
 
-    <a href="index.php?action=detail-livre&id=<?= $livre['id'] ?>">Retour au détail</a>
+            <div class="form-group">
+                <label>Cotation</label>
+                <input type="text" name="cotation" value="<?= htmlspecialchars($livre['cotation'] ?? '') ?>" placeholder="Ex: A1, B2...">
+            </div>
+
+            <div class="form-group form-group-full">
+                <label>Résumé</label>
+                <textarea name="resume" rows="4"><?= htmlspecialchars($livre['resume'] ?? '') ?></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Changer la couverture</label>
+                <input type="file" name="image" accept="image/*">
+                <small style="color:#7a6a58;">Laisser vide pour conserver la couverture actuelle.</small>
+            </div>
+
+            <?php if (!empty($livre['image'])): ?>
+            <div class="form-group">
+                <label>Couverture actuelle</label>
+                <img src="data:image/jpeg;base64,<?= base64_encode($livre['image']) ?>"
+                     alt="Couverture actuelle"
+                     style="max-width:120px; max-height:160px; border-radius:6px; border:1px solid #c8b89a;">
+            </div>
+            <?php endif; ?>
+
+            <div class="form-group form-group-full" style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="submit" class="btn-primary">Enregistrer les modifications</button>
+                <a href="index.php?action=detail-livre&id=<?= $livre['id'] ?>" class="btn-secondary">Annuler</a>
+                <a href="index.php?action=membre&tab=livres" class="btn-secondary">Retour admin</a>
+            </div>
+        </form>
+    </section>
 </div>
