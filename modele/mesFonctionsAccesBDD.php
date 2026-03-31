@@ -7,7 +7,7 @@ require_once __DIR__ . '/../autre/mesFonctionsDivers.php';
 function connect()
 {
     $host = 'localhost';
-    $db = 'biblioteque_v2';    
+    $db = 'bibliotheque_v2';    
     $user = 'Rayan';
     $pass = 'Rayan789';
     $charset = 'utf8mb4';
