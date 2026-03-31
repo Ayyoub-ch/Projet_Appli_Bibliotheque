@@ -15,5 +15,3 @@ $scans = getScansByLivre($pdo, $id);
 
 include $root . '/vue/vueScannerLivre.php';
 ?>
-
-<link rel="stylesheet" href="../css/scannerLivre.css">

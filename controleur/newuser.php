@@ -90,6 +90,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 require __DIR__ . '/../vue/vueNewUser.php';
-
-echo '<link rel="stylesheet" type="text/css" href="../css/newUser.css">';
 ?>

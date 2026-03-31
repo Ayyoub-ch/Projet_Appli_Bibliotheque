@@ -44,6 +44,7 @@ function getTousLesLivres(PDO $pdo, string $tri = 'cotation'): array {
 
 function getToutesLesCotations($pdo) {
     $stmt = $pdo->prepare('SELECT DISTINCT cotation FROM livres ORDER BY cotation ASC');
+    $stmt->execute();
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 

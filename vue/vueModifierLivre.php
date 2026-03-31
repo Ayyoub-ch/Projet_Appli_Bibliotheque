@@ -27,8 +27,16 @@
             </div>
 
             <div class="form-group">
-                <label>Cotation</label>
-                <input type="text" name="cotation" value="<?= htmlspecialchars($livre['cotation'] ?? '') ?>" placeholder="Ex: A1, B2...">
+                <label>Genre / Cotation</label>
+                <select name="cotation">
+                    <option value="">— Sans genre —</option>
+                    <?php foreach ($genres as $g): ?>
+                        <option value="<?= htmlspecialchars($g['id_cotation']) ?>"
+                            <?= ($livre['cotation'] ?? '') === $g['id_cotation'] ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($g['nom']) ?> (<?= htmlspecialchars($g['id_cotation']) ?>)
+                        </option>
+                    <?php endforeach; ?>
+                </select>
             </div>
 
             <div class="form-group form-group-full">
