@@ -1,15 +1,14 @@
-<div class="container" style="position: relative;">
+<link rel="stylesheet" href="css/statistique.css">
 
-    <div class="back-button" style="position: absolute; top: 20px; left: 20px;">
-        <a href="index.php?action=membre"
-           style="background-color: var(--button-bg); color: var(--surface); padding: 8px 12px;
-           border-radius: 5px; text-decoration: none; font-weight: bold;">
-            ← Retour
-        </a>
+<div class="container">
+    <h1>Statistiques des livres</h1>
+    <p style="text-align:center; color:var(--muted); margin-bottom:20px;">
+        Bienvenue, <strong><?= htmlspecialchars($_SESSION['username']) ?></strong>
+    </p>
+
+    <div class="stats-nav">
+        <a href="index.php?action=membre&tab=livres" class="btn-secondary">← Retour admin</a>
     </div>
-
-    <h1>Statistiques des Livres</h1>
-    <p>Bienvenue, <?= htmlspecialchars($_SESSION['username']) ?> !</p>
 
     <div class="stats-overview">
         <div class="stat-card">
@@ -18,100 +17,81 @@
         </div>
     </div>
 
-    <!-- Livres par genre -->
     <div class="stats-section">
         <h2>Répartition par genre</h2>
         <div class="table-responsive">
             <table>
                 <thead>
-                    <tr>
-                        <th>Genre</th>
-                        <th>Nombre de livres</th>
-                        <th>Pourcentage</th>
-                    </tr>
+                    <tr><th>Genre</th><th>Nombre</th><th>Pourcentage</th></tr>
                 </thead>
                 <tbody>
                     <?php foreach ($livresParGenre as $genre): ?>
-                        <tr>
-                            <td><?= htmlspecialchars($genre['nom_genre'] ?? 'Genre inconnu') ?></td>
-                            <td><?= htmlspecialchars($genre['nombre']) ?></td>
-                            <td><?= round(($genre['nombre'] / $totalLivres) * 100, 1) ?>%</td>
-                        </tr>
+                    <tr>
+                        <td><?= htmlspecialchars($genre['nom_genre'] ?? 'Inconnu') ?></td>
+                        <td><?= htmlspecialchars($genre['nombre']) ?></td>
+                        <td><?= $totalLivres > 0 ? round(($genre['nombre'] / $totalLivres) * 100, 1) : 0 ?>%</td>
+                    </tr>
                     <?php endforeach; ?>
                 </tbody>
             </table>
         </div>
     </div>
 
-    <!-- Livres par année -->
     <div class="stats-section">
         <h2>Livres par année de sortie</h2>
         <div class="table-responsive">
             <table>
                 <thead>
-                    <tr>
-                        <th>Année</th>
-                        <th>Nombre de livres</th>
-                    </tr>
+                    <tr><th>Année</th><th>Nombre</th></tr>
                 </thead>
                 <tbody>
                     <?php foreach ($livresParAnnee as $annee): ?>
-                        <tr>
-                            <td><?= htmlspecialchars($annee['annee']) ?></td>
-                            <td><?= htmlspecialchars($annee['nombre']) ?></td>
-                        </tr>
+                    <tr>
+                        <td><?= htmlspecialchars($annee['annee']) ?></td>
+                        <td><?= htmlspecialchars($annee['nombre']) ?></td>
+                    </tr>
                     <?php endforeach; ?>
                 </tbody>
             </table>
         </div>
     </div>
 
-    <!-- Top auteurs -->
     <div class="stats-section">
         <h2>Top 10 des auteurs</h2>
         <div class="table-responsive">
             <table>
                 <thead>
-                    <tr>
-                        <th>Auteur</th>
-                        <th>Nombre de livres</th>
-                    </tr>
+                    <tr><th>Auteur</th><th>Nombre de livres</th></tr>
                 </thead>
                 <tbody>
                     <?php foreach ($livresParAuteur as $auteur): ?>
-                        <tr>
-                            <td><?= htmlspecialchars($auteur['auteur']) ?></td>
-                            <td><?= htmlspecialchars($auteur['nombre']) ?></td>
-                        </tr>
+                    <tr>
+                        <td><?= htmlspecialchars($auteur['auteur']) ?></td>
+                        <td><?= htmlspecialchars($auteur['nombre']) ?></td>
+                    </tr>
                     <?php endforeach; ?>
                 </tbody>
             </table>
         </div>
     </div>
 
-    <!-- Livres récents -->
     <div class="stats-section">
         <h2>5 derniers livres ajoutés</h2>
         <div class="table-responsive">
             <table>
                 <thead>
-                    <tr>
-                        <th>Titre</th>
-                        <th>Auteur</th>
-                        <th>Date de sortie</th>
-                    </tr>
+                    <tr><th>Titre</th><th>Auteur</th><th>Date de sortie</th></tr>
                 </thead>
                 <tbody>
                     <?php foreach ($livresRecents as $livre): ?>
-                        <tr>
-                            <td><?= htmlspecialchars($livre['titre']) ?></td>
-                            <td><?= htmlspecialchars($livre['auteur']) ?></td>
-                            <td><?= htmlspecialchars($livre['date_sortie']) ?></td>
-                        </tr>
+                    <tr>
+                        <td><?= htmlspecialchars($livre['titre']) ?></td>
+                        <td><?= htmlspecialchars($livre['auteur']) ?></td>
+                        <td><?= htmlspecialchars($livre['date_sortie']) ?></td>
+                    </tr>
                     <?php endforeach; ?>
                 </tbody>
             </table>
         </div>
     </div>
-</div>    
-
+</div>

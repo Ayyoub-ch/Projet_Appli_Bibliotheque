@@ -1,102 +1,48 @@
-/* CSS spécifique à la page logout - uniquement le contenu entre header et footer */
+/* ── Page déconnexion ───────────────────────────────────────── */
+:root { --success: #27ae60; --success-light: #d5f4e6; }
 
-/* Variables spécifiques au logout */
-:root {
-  --success: #27ae60;
-  --success-light: #d5f4e6;
-}
-
-/* Style pour la zone main contenant le logout */
 main {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: calc(100vh - 300px); /* Augmenté pour laisser plus de place au footer */
-  padding: 40px 20px 60px 20px; /* Ajouté plus de padding en bas */
-  position: relative;
-  width: 100%;
+  min-height: calc(100vh - 280px);
+  padding: 40px 20px;
 }
 
 .logout-container {
   background: var(--surface);
-  padding: 60px 40px;
+  padding: 52px 40px;
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-lg);
   text-align: center;
-  max-width: 500px;
+  max-width: 480px;
   width: 90%;
   border: 2px solid var(--accent);
-  margin: 0 auto; /* Centrage horizontal explicite */
-  position: relative;
-  z-index: 1; /* S'assurer que le logout est au-dessus du footer */
 }
 
-.logout-icon {
-  font-size: 4rem;
-  color: var(--success);
-  margin-bottom: 20px;
-  display: block;
-}
+.logout-icon { font-size: 3.5rem; display: block; margin-bottom: 18px; }
 
-.logout-title {
-  font-size: 2.5rem;
-  color: var(--header-from);
-  margin-bottom: 15px;
-  font-weight: 300;
-}
+.logout-title { font-size: 2.2rem; color: var(--primary); margin-bottom: 14px; font-weight: 300; }
 
-.logout-message {
-  font-size: 1.1rem;
-  color: var(--muted);
-  margin-bottom: 30px;
-  line-height: 1.6;
-}
+.logout-message { font-size: 1rem; color: var(--muted); margin-bottom: 26px; line-height: 1.6; }
 
 .countdown-container {
   background: var(--success-light);
-  padding: 20px;
-  border-radius: 15px;
-  margin: 30px 0;
+  padding: 18px;
+  border-radius: 12px;
+  margin: 24px 0;
   border-left: 4px solid var(--success);
 }
 
-.countdown-text {
-  font-size: 1.1rem;
-  color: var(--text);
-  margin-bottom: 10px;
-}
+.countdown-text { font-size: 1rem; color: var(--text); margin-bottom: 8px; }
 
 .countdown {
-  font-size: 3rem;
-  font-weight: bold;
+  font-size: 2.8rem;
+  font-weight: 800;
   color: var(--success);
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
+  transition: transform .2s;
 }
-
-.countdown.pulse {
-  transform: scale(1.1);
-}
-
-.btn-login-redirect {
-  display: inline-block;
-  padding: 15px 30px;
-  background: linear-gradient(135deg, var(--btn-leather), var(--btn-leather-hover));
-  color: var(--surface);
-  text-decoration: none;
-  border-radius: 25px;
-  font-weight: bold;
-  font-size: 1rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  transition: all 0.3s ease;
-  margin-top: 20px;
-}
-
-.btn-login-redirect:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-  background: linear-gradient(135deg, var(--btn-leather-hover), var(--btn-leather));
-}
+.countdown.pulse { transform: scale(1.1); }
 
 .progress-bar {
   width: 100%;
@@ -104,42 +50,38 @@ main {
   background: #e0e0e0;
   border-radius: 3px;
   overflow: hidden;
-  margin-top: 20px;
+  margin-top: 14px;
 }
-
 .progress-fill {
   height: 100%;
   background: linear-gradient(90deg, var(--success), var(--accent));
-  width: 100%;
   border-radius: 3px;
   animation: progressReverse 5s linear forwards;
 }
-
 @keyframes progressReverse {
-  from {
-    width: 100%;
-  }
-  to {
-    width: 0%;
-  }
+  from { width: 100%; }
+  to   { width: 0%; }
 }
 
-@media (max-width: 768px) {
-  main {
-    min-height: calc(100vh - 250px); /* Ajusté pour mobile */
-    padding: 20px 10px 40px 10px;
-  }
-  
-  .logout-container {
-    padding: 40px 20px;
-    width: 95%; /* Légèrement plus large sur mobile */
-  }
-  
-  .logout-title {
-    font-size: 2rem;
-  }
-  
-  .countdown {
-    font-size: 2.5rem;
-  }
+.btn-login-redirect {
+  display: inline-block;
+  padding: 13px 28px;
+  background: linear-gradient(135deg, var(--leather), var(--leather-hover));
+  color: #fff;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: var(--shadow-md);
+  margin-top: 16px;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-login-redirect:hover {
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 500px) {
+  .logout-container { padding: 34px 20px; }
+  .logout-title { font-size: 1.8rem; }
 }

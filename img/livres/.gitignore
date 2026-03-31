@@ -1,0 +1,7 @@
+# Ignorer toutes les images uploadées sauf les .gitkeep
+*
+!.gitignore
+!couvertures/
+!couvertures/.gitkeep
+!scans/
+!scans/.gitkeep

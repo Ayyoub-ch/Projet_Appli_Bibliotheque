@@ -45,7 +45,7 @@
             <?php if (!empty($livre['image'])): ?>
             <div class="form-group">
                 <label>Couverture actuelle</label>
-                <img src="data:image/jpeg;base64,<?= base64_encode($livre['image']) ?>"
+                <img src="<?= htmlspecialchars($livre['image']) ?>"
                      alt="Couverture actuelle"
                      style="max-width:120px; max-height:160px; border-radius:6px; border:1px solid #c8b89a;">
             </div>

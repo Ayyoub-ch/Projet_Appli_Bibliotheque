@@ -8,6 +8,7 @@ if (!isset($_SESSION['connected']) || $_SESSION['connected'] !== true || ($_SESS
 
 $rootPath = dirname(__DIR__, 1);
 require_once $rootPath . '/modele/mesFonctionsAccesBDD.php';
+require_once $rootPath . '/autre/mesFonctionsDivers.php';
 $pdo = connect();
 
 if (empty($_GET['id']) || !is_numeric($_GET['id'])) {
@@ -23,8 +24,7 @@ if (!$livre) {
     exit;
 }
 
-$erreur  = '';
-$message = '';
+$erreur = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $titre       = trim($_POST['titre'] ?? '');
@@ -36,21 +36,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($titre) || empty($auteur) || empty($date_sortie)) {
         $erreur = "Titre, auteur et date sont obligatoires.";
     } else {
-        $imageData = null;
-        if (!empty($_FILES['image']['tmp_name'])) {
-            $ext     = strtolower(pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION));
-            $allowed = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
-            if (!in_array($ext, $allowed)) {
-                $erreur = "Format d'image non autorisé.";
-            } elseif ($_FILES['image']['size'] > 5 * 1024 * 1024) {
-                $erreur = "Image trop lourde (max 5 Mo).";
+        $imagePath = null; // null = conserver l'image actuelle
+
+        if (!empty($_FILES['image']['tmp_name']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+            $newPath = sauvegarderImage($_FILES['image'], $titre, 'couvertures');
+            if ($newPath === false) {
+                $erreur = "Image invalide (format autorisé : jpg, png, gif, webp — max 5 Mo).";
             } else {
-                $imageData = file_get_contents($_FILES['image']['tmp_name']);
+                // Supprimer l'ancienne image du disque
+                supprimerImage($livre['image'] ?? null);
+                $imagePath = $newPath;
             }
         }
 
         if (empty($erreur)) {
-            updateLivreAvecImage($pdo, $id, $titre, $auteur, $date_sortie, $resume, $cotation, $imageData);
+            updateLivreAvecImage($pdo, $id, $titre, $auteur, $date_sortie, $resume, $cotation, $imagePath);
             header("Location: index.php?action=detail-livre&id=$id&ok=modifie");
             exit;
         }

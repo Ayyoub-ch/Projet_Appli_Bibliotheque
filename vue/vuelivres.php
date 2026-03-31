@@ -20,7 +20,7 @@
 
             <?php if (!empty($livre['image'])): ?>
                 <div class="livre-cover">
-                    <img src="data:image/jpeg;base64,<?= base64_encode($livre['image']) ?>"
+                    <img src="<?= htmlspecialchars($livre['image']) ?>"
                          alt="Couverture de <?= htmlspecialchars($livre['titre']) ?>"
                          class="cover-image">
                 </div>

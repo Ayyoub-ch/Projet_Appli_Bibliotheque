@@ -9,6 +9,7 @@ if (!isset($_SESSION['connected']) || $_SESSION['connected'] !== true || ($_SESS
 }
 
 require_once __DIR__ . '/../modele/mesFonctionsAccesBDD.php';
+require_once __DIR__ . '/../autre/mesFonctionsDivers.php';
 $pdo = connect();
 
 $tab = $_GET['tab'] ?? 'livres';
@@ -30,33 +31,31 @@ if ($tab === 'livres') {
         if (empty($titre) || empty($auteur) || empty($date_sortie)) {
             $erreur = "Titre, auteur et date sont obligatoires.";
         } else {
-            $imageData = null;
-            if (!empty($_FILES['image']['tmp_name'])) {
-                $ext = strtolower(pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION));
-                $allowed = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
-                if (!in_array($ext, $allowed)) {
-                    $erreur = "Format d'image non autorisé (jpg, png, gif, webp).";
-                } elseif ($_FILES['image']['size'] > 5 * 1024 * 1024) {
-                    $erreur = "Image trop lourde (max 5 Mo).";
-                } else {
-                    $imageData = file_get_contents($_FILES['image']['tmp_name']);
+            $imagePath = null;
+            if (!empty($_FILES['image']['tmp_name']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+                $imagePath = sauvegarderImage($_FILES['image'], $titre, 'couvertures');
+                if ($imagePath === false) {
+                    $erreur = "Image invalide (format autorisé : jpg, png, gif, webp — max 5 Mo).";
+                    $imagePath = null;
                 }
             }
 
             if (empty($erreur)) {
-                ajouterLivrePDO($pdo, $titre, $auteur, $date_sortie, $resume, $cotation, $imageData);
+                ajouterLivrePDO($pdo, $titre, $auteur, $date_sortie, $resume, $cotation, $imagePath);
                 header('Location: index.php?action=membre&tab=livres&ok=livre_ajoute');
                 exit;
             }
         }
     }
 
-    // Supprimer un livre
+    // Supprimer un livre (+ son image sur le disque)
     if (isset($_POST['supprimer_livre'])) {
         $id = (int)$_POST['id_livre'];
         if ($id > 0) {
+            $ancienChemin = getImageLivre($pdo, $id);
             $stmt = $pdo->prepare('DELETE FROM livres WHERE id = ?');
             $stmt->execute([$id]);
+            supprimerImage($ancienChemin);
         }
         header('Location: index.php?action=membre&tab=livres&ok=livre_supprime');
         exit;

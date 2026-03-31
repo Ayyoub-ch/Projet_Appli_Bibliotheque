@@ -1,75 +1,59 @@
-.container {
-    max-width: 500px;
-    margin: 50px auto;
-    background: #3b3b3b;
-    padding: 20px 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+/* ── Emprunter un livre ──────────────────────────────────────── */
+.emprunt-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 30px 20px 60px;
 }
 
-h1 {
-    text-align: center;
-    margin-bottom: 20px;
-    font-size: 1.8rem;
-    color: #ffd369;
+.emprunt-card {
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 480px;
+  border-top: 5px solid var(--accent);
 }
 
-p {
-    margin: 10px 0;
-    font-size: 1rem;
+.emprunt-card h1 {
+  text-align: center;
+  font-size: 1.7rem;
+  color: var(--primary);
+  margin-bottom: 22px;
 }
 
-label {
-    display: block;
-    margin-top: 15px;
-    font-weight: bold;
-    color: #ffd369;
+.emprunt-book-info {
+  background: var(--container-bg);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 22px;
 }
 
-input[type="date"],
-input[type="number"] {
-    width: 100%;
-    padding: 10px;
-    margin-top: 5px;
-    border: none;
-    border-radius: 8px;
-    background: #fff;
-    color: #333;
-    font-size: 1rem;
-    box-sizing: border-box;
+.emprunt-book-info p {
+  margin: 4px 0;
+  font-size: 15px;
 }
 
-input[type="date"]:focus,
-input[type="number"]:focus {
-    outline: 2px solid #ffd369;
+.emprunt-book-info strong { color: var(--leather); }
+
+.emprunt-form { display: flex; flex-direction: column; gap: 16px; }
+
+.emprunt-form .form-field label { margin-bottom: 6px; }
+
+.emprunt-form button {
+  width: 100%;
+  padding: 13px;
+  font-size: 15px;
+  border-radius: 8px;
+  margin-top: 6px;
 }
 
-button {
-    margin-top: 20px;
-    width: 100%;
-    padding: 12px;
-    font-size: 1rem;
-    font-weight: bold;
-    background-color: #ffd369;
-    border: none;
-    border-radius: 8px;
-    color: #333;
-    cursor: pointer;
-    transition: background 0.3s ease;
+.emprunt-back {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--leather);
+  font-weight: 700;
 }
-
-button:hover {
-    background-color: #ffb347;
-}
-
-a {
-    display: inline-block;
-    margin-top: 15px;
-    color: #ffd369;
-    text-decoration: none;
-    font-size: 0.95rem;
-}
-
-a:hover {
-    text-decoration: underline;
-}
+.emprunt-back:hover { color: var(--leather-hover); }
