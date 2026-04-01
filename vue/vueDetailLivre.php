@@ -9,7 +9,7 @@
         <?php if (!empty($livre['image'])): ?>
         <div class="book-image">
             <h3>Couverture</h3>
-            <img src="data:image/jpeg;base64,<?= base64_encode($livre['image']) ?>" alt="Couverture du livre">
+            <img src="<?= htmlspecialchars($livre['image']) ?>" alt="Couverture du livre">
         </div>
         <?php endif; ?>
         

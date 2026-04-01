@@ -1,8 +1,9 @@
 <?php
-// Démarrer la session si elle n'est pas déjà démarrée
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
+$isAdmin = isset($_SESSION['group']) && $_SESSION['group'] === 'admin';
+$isConnected = isset($_SESSION['connected']) && $_SESSION['connected'] === true;
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -15,15 +16,11 @@ if (session_status() == PHP_SESSION_NONE) {
 <body>
     <header>
         <div class="login-button">
-            <?php 
-            $isLogoutPage = (isset($_GET['action']) && $_GET['action'] === 'logout');
-            if (!$isLogoutPage): ?>
-                <?php if (isset($_SESSION['connected']) && $_SESSION['connected'] === true): ?>
-                    <span class="user-greeting">Bonjour <?php echo htmlspecialchars($_SESSION['username']); ?></span>
-                    <a href="index.php?action=logout" class="btn-logout">Déconnexion</a>
-                <?php else: ?>
-                    <a href="index.php?action=login" class="btn-login">Connexion</a>
-                <?php endif; ?>
+            <?php if ($isConnected): ?>
+                <span class="user-greeting">Bonjour <?= htmlspecialchars($_SESSION['username']) ?></span>
+                <a href="index.php?action=logout" class="btn-logout">Déconnexion</a>
+            <?php else: ?>
+                <a href="index.php?action=login" class="btn-login">Connexion</a>
             <?php endif; ?>
         </div>
         <div class="navigation">
@@ -33,9 +30,17 @@ if (session_status() == PHP_SESSION_NONE) {
                 <a href="index.php?action=livres">Livres</a>
                 <a href="index.php?action=chercher">Rechercher</a>
                 <a href="index.php?action=contact">Contact</a>
+                <?php if ($isConnected && $isAdmin): ?>
+                    <a href="index.php?action=membre&tab=livres" class="nav-admin">Administration</a>
+                <?php elseif ($isConnected): ?>
+                    <a href="index.php?action=patient">Mon espace</a>
+                <?php endif; ?>
             </nav>
             <div class="search-bar">
-                <input type="text" placeholder="Recherche rapide..." onclick="window.location.href='index.php?action=chercher'">
+                <form method="get" action="index.php">
+                    <input type="hidden" name="action" value="chercher">
+                    <input type="text" name="titre" placeholder="Recherche rapide...">
+                </form>
             </div>
         </div>
     </header>

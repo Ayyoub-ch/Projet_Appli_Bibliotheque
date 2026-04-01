@@ -66,10 +66,9 @@
                             <article class="book-card">
                                 <a href="index.php?action=detail-livre&id=<?= $livre['id'] ?>" class="book-link">
                                     
-                                    <!-- Afficher la couverture du livre -->
                                     <?php if (!empty($livre['image'])) : ?>
                                         <div class="book-cover">
-                                            <img src="data:image/jpeg;base64,<?= base64_encode($livre['image']) ?>" alt="Couverture de <?= htmlspecialchars($livre['titre']) ?>" class="cover-image">
+                                            <img src="<?= htmlspecialchars($livre['image']) ?>" alt="Couverture de <?= htmlspecialchars($livre['titre']) ?>" class="cover-image">
                                         </div>
                                     <?php else : ?>
                                         <div class="book-cover no-cover">

@@ -7,7 +7,7 @@ require_once __DIR__ . '/../autre/mesFonctionsDivers.php';
 function connect()
 {
     $host = 'localhost';
-    $db = 'biblioteque';    
+    $db = 'bibliotheque_v2';    
     $user = 'Rayan';
     $pass = 'Rayan789';
     $charset = 'utf8mb4';
@@ -44,6 +44,7 @@ function getTousLesLivres(PDO $pdo, string $tri = 'cotation'): array {
 
 function getToutesLesCotations($pdo) {
     $stmt = $pdo->prepare('SELECT DISTINCT cotation FROM livres ORDER BY cotation ASC');
+    $stmt->execute();
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
@@ -240,8 +241,53 @@ function updatePassword(PDO $pdo, int $userId, string $newPassword): bool {
 }
 
 function getAllUsers(PDO $pdo): array {
-    $stmt = $pdo->query('SELECT id, username FROM utilisateurs ORDER BY id');
+    $stmt = $pdo->query('SELECT id, username, `group` FROM utilisateurs ORDER BY id');
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function deleteUserById(PDO $pdo, int $id): bool {
+    $stmt = $pdo->prepare('DELETE FROM utilisateurs WHERE id = ?');
+    $stmt->execute([$id]);
+    return $stmt->rowCount() > 0;
+}
+
+function updateUserGroup(PDO $pdo, int $id, string $group): bool {
+    $allowed = ['patient', 'admin'];
+    if (!in_array($group, $allowed)) return false;
+    $stmt = $pdo->prepare('UPDATE utilisateurs SET `group` = ? WHERE id = ?');
+    return $stmt->execute([$group, $id]);
+}
+
+/**
+ * Ajoute un livre. $imagePath = chemin relatif depuis la racine (ex: "img/livres/couvertures/...") ou null.
+ */
+function ajouterLivrePDO(PDO $pdo, string $titre, string $auteur, string $date_sortie, string $resume, string $cotation, ?string $imagePath): bool {
+    $stmt = $pdo->prepare('INSERT INTO livres (titre, auteur, date_sortie, resume, cotation, image) VALUES (?, ?, ?, ?, ?, ?)');
+    return $stmt->execute([$titre, $auteur, $date_sortie, $resume, $cotation, $imagePath]);
+}
+
+/**
+ * Met à jour un livre. Si $imagePath est null, conserve l'image actuelle.
+ * Si $imagePath est une chaîne vide, supprime l'image.
+ */
+function updateLivreAvecImage(PDO $pdo, int $id, string $titre, string $auteur, string $date_sortie, string $resume, string $cotation, ?string $imagePath): bool {
+    if ($imagePath !== null) {
+        $stmt = $pdo->prepare('UPDATE livres SET titre=?, auteur=?, date_sortie=?, resume=?, cotation=?, image=? WHERE id=?');
+        return $stmt->execute([$titre, $auteur, $date_sortie, $resume, $cotation, $imagePath, $id]);
+    } else {
+        $stmt = $pdo->prepare('UPDATE livres SET titre=?, auteur=?, date_sortie=?, resume=?, cotation=? WHERE id=?');
+        return $stmt->execute([$titre, $auteur, $date_sortie, $resume, $cotation, $id]);
+    }
+}
+
+/**
+ * Récupère le chemin image actuel d'un livre (pour pouvoir l'effacer du disque avant remplacement).
+ */
+function getImageLivre(PDO $pdo, int $id): ?string {
+    $stmt = $pdo->prepare('SELECT image FROM livres WHERE id = ?');
+    $stmt->execute([$id]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    return $row ? ($row['image'] ?: null) : null;
 }
 
 function createUser(PDO $pdo, string $username, string $password): bool {
@@ -365,16 +411,21 @@ function supprUser($pdo, $username) {
 }
 
 function getScansByLivre(PDO $pdo, int $livreId): array {
-    $dir = dirname(__DIR__) . '/scans/' . $livreId . '/';
+    $dir = dirname(__DIR__) . '/img/livres/scans/' . $livreId . '/';
     if (!is_dir($dir)) {
         return [];
     }
     $scans = [];
+    $allowed = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
     foreach (scandir($dir) as $file) {
         if ($file === '.' || $file === '..') continue;
         $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
-        if (in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'])) {
-            $scans[] = ['filename' => $file, 'description' => ''];
+        if (in_array($ext, $allowed)) {
+            $scans[] = [
+                'filename'    => $file,
+                'chemin'      => 'img/livres/scans/' . $livreId . '/' . $file,
+                'description' => '',
+            ];
         }
     }
     return $scans;

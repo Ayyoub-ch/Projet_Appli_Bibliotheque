@@ -29,5 +29,4 @@ $livresRecents = getLivresRecents($conn);
 disconnect($conn);
 
 require __DIR__ . '/../vue/vueStatistique.php';
-echo '<link rel="stylesheet" href="../css/statistique.css">';
 ?>

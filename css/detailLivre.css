@@ -1,158 +1,101 @@
-:root {
-  --bg: #f5f0e1;
-  --container-bg: #e8dfc2;
-  --border: #c8b89a;
-  --accent: #d4a373;
-  --btn-leather: #8c5e3c;
-  --btn-leather-hover: #a37049;
-  --text: #2d1b0e;
-  --muted: #7a6a58;
-  --surface: #ffffff;
-}
-
-body {
-  background-color: var(--bg);
-  font-family: 'Georgia', serif;
-  color: var(--text);
-  line-height: 1.6;
-  margin: 0;
-  padding: 20px;
-}
-
-.container {
-  max-width: 1000px;
-  margin: 40px auto 60px auto;
-  background: var(--surface);
-  border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-}
-
+/* ── Détail d'un livre ──────────────────────────────────────── */
 .book-header {
   background: linear-gradient(135deg, var(--container-bg), var(--accent));
-  padding: 40px;
+  padding: 36px 32px;
   text-align: center;
   border-bottom: 3px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
 }
 
 .book-header h1 {
+  font-size: 2.1rem;
+  color: var(--primary);
   margin: 0;
-  font-size: 2.5em;
-  color: var(--btn-leather);
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  line-height: 1.3;
 }
 
+/* Grille image + infos */
 .book-content {
   display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 40px;
-  padding: 40px;
+  grid-template-columns: 260px 1fr;
+  gap: 36px;
+  padding: 36px 32px;
 }
 
-.book-image {
-  text-align: center;
-}
+.book-image { text-align: center; }
 
 .book-image h3 {
-  color: var(--btn-leather);
-  margin-bottom: 20px;
-  font-size: 1.2em;
+  color: var(--leather);
+  margin-bottom: 14px;
+  font-size: 1rem;
 }
 
 .book-image img {
   width: 100%;
-  max-width: 250px;
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  transition: transform 0.3s ease;
+  max-width: 220px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  transition: transform .3s;
 }
+.book-image img:hover { transform: scale(1.04); }
 
-.book-image img:hover {
-  transform: scale(1.05);
-}
-
+/* Détails */
 .book-details {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .detail-item {
   background: var(--container-bg);
-  padding: 20px;
-  border-radius: 8px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
   border-left: 4px solid var(--accent);
 }
 
 .detail-item strong {
-  color: var(--btn-leather);
-  font-size: 1.1em;
   display: block;
-  margin-bottom: 8px;
+  color: var(--leather);
+  font-size: 1rem;
+  margin-bottom: 6px;
 }
 
 .description {
   background: var(--bg);
-  padding: 25px;
-  border-radius: 8px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
   border: 1px solid var(--border);
   font-style: italic;
   line-height: 1.8;
+  color: var(--text);
 }
 
+/* Actions */
 .book-actions {
   grid-column: 1 / -1;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 15px;
-  margin-top: 30px;
-  padding-top: 30px;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 24px;
   border-top: 2px solid var(--container-bg);
 }
 
-a.btn {
-  display: inline-block;
-  padding: 12px 24px;
-  text-decoration: none;
-  font-weight: bold;
-  border-radius: 6px;
-  background: linear-gradient(135deg, var(--btn-leather), var(--btn-leather-hover));
-  color: var(--surface);
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  font-family: inherit;
+.book-actions a.btn {
+  min-width: 160px;
+  text-align: center;
 }
 
-a.btn:hover {
-  background: linear-gradient(135deg, var(--btn-leather-hover), var(--btn-leather));
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 700px) {
   .book-content {
     grid-template-columns: 1fr;
-    gap: 30px;
-    padding: 20px;
+    padding: 22px 18px;
+    gap: 24px;
   }
-  
-  .book-header {
-    padding: 20px;
-  }
-  
-  .book-header h1 {
-    font-size: 2em;
-  }
-  
-  .book-actions {
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  a.btn {
-    width: 100%;
-    max-width: 250px;
-    text-align: center;
-  }
+  .book-header { padding: 22px 18px; }
+  .book-header h1 { font-size: 1.5rem; }
+  .book-actions { flex-direction: column; align-items: center; }
+  .book-actions a.btn { width: 100%; max-width: 280px; }
 }

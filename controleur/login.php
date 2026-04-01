@@ -71,5 +71,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 require __DIR__ . '/../vue/vuelogin.php';
-echo '<link rel="stylesheet" type="text/css" href="css/login.css">';
 ?>

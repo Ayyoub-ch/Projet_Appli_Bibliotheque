@@ -1,0 +1,100 @@
+/* ── Espace admin / membre ──────────────────────────────────── */
+
+/* Bienvenue */
+.welcome { text-align: center; color: var(--muted); margin-bottom: 6px; }
+
+/* Onglets */
+.admin-tabs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 20px 0 28px;
+}
+
+.tab-btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--container-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  transition: background .2s, transform .2s, color .2s;
+}
+.tab-btn:hover {
+  background: var(--leather-hover);
+  color: #fff;
+  transform: translateY(-2px);
+  border-color: var(--leather-hover);
+}
+.tab-btn.active {
+  background: var(--leather);
+  color: #fff;
+  border-color: var(--leather);
+  pointer-events: none;
+}
+
+/* Sections */
+.admin-section {
+  margin-bottom: 36px;
+  padding: 22px 24px;
+  background: #faf8f3;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.admin-section h2 {
+  margin-bottom: 18px;
+  font-size: 1.15rem;
+  color: var(--primary);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Formulaire grille */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group-full { grid-column: 1 / -1; }
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.form-group textarea { resize: vertical; min-height: 80px; }
+
+/* Barre de recherche dans admin */
+.form-search {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  align-items: center;
+}
+.form-search input[type="text"] { flex: 1; min-width: 220px; }
+
+/* Cellules du tableau admin */
+.resume-cell { max-width: 180px; font-size: 12px; color: var(--muted); }
+.actions-cell { display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+
+/* Responsive */
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .admin-tabs { gap: 7px; }
+  .tab-btn { padding: 8px 14px; font-size: 13px; }
+}
